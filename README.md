@@ -38,3 +38,12 @@ QQ技术交流群：863662849<a target="_blank" href="https://qm.qq.com/cgi-bin/
 
 ### 三、技术架构图
 ![](Doc/谷粒学院技术架构.png)
+
+## 联系
+
+课程整理与练习代码，仅作参考；有疑问可以直接找我：
+
+- 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
+- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
+- 微信公众号：心飞为你飞
+- Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
