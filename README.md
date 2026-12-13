@@ -1,5 +1,9 @@
 # 谷粒学院全栈开发项目
 
+## License
+
+本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源，详见根目录 [LICENSE](LICENSE)。
+
 ### 交流方式：
 
 QQ技术交流群：863662849<a target="_blank" href="https://qm.qq.com/cgi-bin/qm/qr?k=9yLlyD1dRBL97xmBKw43zRt0-6xg8ohb&jump_from=webapi">
@@ -43,7 +47,7 @@ QQ技术交流群：863662849<a target="_blank" href="https://qm.qq.com/cgi-bin/
 
 课程整理与练习代码，仅作参考；有疑问可以直接找我：
 
-- 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
+- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
 - 微信公众号：心飞为你飞 · 扫码关注
   <img src="docs/心飞为你飞.jpg" alt="心飞为你飞 公众号二维码" width="160">
