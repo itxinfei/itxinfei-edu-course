@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  backend:
+    name: 后端编译
+    runs-on: ubuntu-latest
+    # 该仓仍是 Boot 2.2.1.RELEASE / JDK 8，尚未做 Boot 4 升级，CI 按现状 JDK 8 构建；升级完成后同步改这里的 java-version。前端 guli-admin 为 Vue2 老栈，暂不纳入。
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+      - name: 编译全模块（跳过测试）
+        run: mvn -B -DskipTests compile
