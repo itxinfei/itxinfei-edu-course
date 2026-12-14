@@ -37,7 +37,6 @@ public class OssServiceImpl implements IOssService {
 
         OSS ossClient = new OSSClientBuilder().build(endPoint, keyId, keySecret);
 
-
         try {
             //获取上传的文件输入流
             InputStream inputStream = file.getInputStream();

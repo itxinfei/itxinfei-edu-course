@@ -1,8 +1,7 @@
 package com.liuscoding.acl.service.impl;
 
-
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.liuscoding.acl.entity.User;
 import com.liuscoding.acl.mapper.UserMapper;
 import com.liuscoding.acl.service.UserService;

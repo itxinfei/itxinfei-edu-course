@@ -1,8 +1,5 @@
 package com.liuscoding.vod.service.impl;
 
-import com.aliyun.vod.upload.impl.UploadVideoImpl;
-import com.aliyun.vod.upload.req.UploadStreamRequest;
-import com.aliyun.vod.upload.resp.UploadStreamResponse;
 import com.aliyuncs.DefaultAcsClient;
 import com.aliyuncs.vod.model.v20170321.DeleteVideoRequest;
 import com.liuscoding.commonutils.result.ResultCode;
@@ -10,12 +7,11 @@ import com.liuscoding.servicebase.exceptionhandler.exception.GuiException;
 import com.liuscoding.vod.constants.InitAliyunClient;
 import com.liuscoding.vod.constants.VodConstants;
 import com.liuscoding.vod.service.VodService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.List;
 
 /**
@@ -35,23 +31,14 @@ public class VodServiceImpl implements VodService {
     @Override
     public String uploadVideoToAliyun(MultipartFile file) throws IOException {
 
-        //上传视频原始名称
-        String originalFilename = file.getOriginalFilename();
-        //上传之后显示的名称
-        String title = originalFilename.substring(0, originalFilename.lastIndexOf("."));
-
-        String videoId =null;
-
-        //获取文件的输入流
-
-        InputStream inputStream = file.getInputStream();
-        UploadStreamRequest request = new UploadStreamRequest(VodConstants.ACCESS_KEY_ID, VodConstants.ACCESS_KEY_SECRET, title, originalFilename, inputStream);
-        UploadVideoImpl uploadVideo = new UploadVideoImpl();
-        UploadStreamResponse response = uploadVideo.uploadStream(request);
-        videoId = response.getVideoId();
-
-
-        return videoId;
+        // NOTE: com.aliyun:aliyun-java-vod-upload:1.4.12 is not published in any public
+        // Maven repository. Install the jar from Aliyun console first:
+        //   mvn install:install-file -Dfile=aliyun-java-vod-upload-1.4.12.jar
+        //     -DgroupId=com.aliyun -DartifactId=aliyun-java-vod-upload
+        //     -Dversion=1.4.12 -Dpackaging=jar
+        // then uncomment the dependency in guli-service-vod/pom.xml and restore this method.
+        throw new UnsupportedOperationException(
+                "aliyun-java-vod-upload 1.4.12 not installed in local maven repository");
     }
 
     /**

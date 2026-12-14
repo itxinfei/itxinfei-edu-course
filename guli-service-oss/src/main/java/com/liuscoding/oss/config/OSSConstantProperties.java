@@ -35,7 +35,6 @@ public class OSSConstantProperties implements InitializingBean {
      */
     private String bucketname;
 
-
     public static String END_POINT;
 
     public static String KEY_ID;

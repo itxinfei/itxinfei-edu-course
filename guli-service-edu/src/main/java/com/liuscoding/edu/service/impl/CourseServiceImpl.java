@@ -2,7 +2,7 @@ package com.liuscoding.edu.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.google.common.collect.Maps;
 import com.liuscoding.commonutils.result.ResultCode;
 import com.liuscoding.edu.entity.Course;
@@ -80,7 +80,6 @@ public class CourseServiceImpl extends ServiceImpl<CourseMapper, Course> impleme
             throw GuiException.from(ResultCode.SAVE_ERROR);
         }
 
-
         return courseId;
     }
 
@@ -119,7 +118,7 @@ public class CourseServiceImpl extends ServiceImpl<CourseMapper, Course> impleme
         if(!updateResult){
             throw GuiException.from(ResultCode.UPDATE_ERROR);
         }
-        
+
         //2.修改描述表
         CourseDescription courseDescription = new CourseDescription(courseInfoForm.getId(),courseInfoForm.getDescription());
         boolean updateDescResult = courseDescriptionService.updateById(courseDescription);

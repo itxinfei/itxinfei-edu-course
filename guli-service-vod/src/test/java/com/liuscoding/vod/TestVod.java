@@ -49,8 +49,6 @@ public class TestVod {
 
     }
 
-
-
     //1 根据视频iD获取视频播放凭证
     public static void getPlayAuth() throws Exception{
 

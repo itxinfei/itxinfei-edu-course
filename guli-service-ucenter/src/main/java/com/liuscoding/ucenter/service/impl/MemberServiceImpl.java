@@ -1,7 +1,7 @@
 package com.liuscoding.ucenter.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.liuscoding.commonutils.JwtUtils;
 import com.liuscoding.commonutils.result.ResultCode;
 import com.liuscoding.servicebase.exceptionhandler.exception.GuiException;
@@ -51,7 +51,6 @@ public class MemberServiceImpl extends ServiceImpl<MemberMapper, Member> impleme
             throw GuiException.from(ResultCode.LOGIN_ERROR);
         }
 
-
         //判断手机号是否正确
         LambdaQueryWrapper<Member> memberQuery = new LambdaQueryWrapper<>();
         memberQuery.eq(Member::getMobile,mobile);
@@ -60,7 +59,6 @@ public class MemberServiceImpl extends ServiceImpl<MemberMapper, Member> impleme
 
         //判断对象是否为空
         member = Optional.ofNullable(member).orElseThrow(() -> GuiException.from(ResultCode.LOGIN_ERROR));
-
 
         //判断密码
         //因为存储到数据库密码肯定加密的
@@ -115,7 +113,7 @@ public class MemberServiceImpl extends ServiceImpl<MemberMapper, Member> impleme
         LambdaQueryWrapper<Member> memberQuery = new LambdaQueryWrapper<>();
         memberQuery.eq(Member::getMobile,mobile);
 
-        int count = this.count(memberQuery);
+        long count = this.count(memberQuery);
         if (count > 0){
             throw GuiException.from(ResultCode.REGISTER_ERROR);
         }
@@ -141,7 +139,6 @@ public class MemberServiceImpl extends ServiceImpl<MemberMapper, Member> impleme
         LambdaQueryWrapper<Member> memberQuery = new LambdaQueryWrapper<>();
         memberQuery.eq(Member::getOpenid,openid);
         Member member = this.getOne(memberQuery);
-
 
         return member;
     }

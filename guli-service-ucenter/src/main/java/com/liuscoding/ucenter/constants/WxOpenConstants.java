@@ -31,7 +31,6 @@ public class WxOpenConstants implements InitializingBean {
      */
     private String redirectUrl;
 
-
     public static String WX_OPEN_APP_ID;
     public static String WX_OPEN_APP_SECRET;
     public static String WX_OPEN_REDIRECT_URL;

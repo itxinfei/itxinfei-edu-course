@@ -1,18 +1,15 @@
 package com.liuscoding.ucenter.controller;
 
-
 import com.liuscoding.commonutils.JwtUtils;
 import com.liuscoding.commonutils.model.vo.MemberOrderVo;
 import com.liuscoding.commonutils.vo.ResultVo;
 import com.liuscoding.ucenter.entity.Member;
 import com.liuscoding.ucenter.model.form.MemberForm;
 import com.liuscoding.ucenter.service.MemberService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * <p>
@@ -22,7 +19,7 @@ import javax.servlet.http.HttpServletRequest;
  * @author liusCoding
  * @since 2020-05-16
  */
-@Api(tags = "会员管理 ")
+
 @RestController
 @RequestMapping("/ucenter/member")
 @CrossOrigin
@@ -34,13 +31,12 @@ public class MemberController {
         this.memberService = memberService;
     }
 
-
     /**
      * 用户登录
      */
 
     @PostMapping("/login")
-    @ApiOperation("会员登录")
+
     public ResultVo login(@RequestBody MemberForm memberForm){
         //memberForm 对象封装手机号和密码
 
@@ -56,7 +52,7 @@ public class MemberController {
      */
 
     @PostMapping("/register")
-    @ApiOperation("会员注册")
+
     public ResultVo register(@RequestBody MemberForm memberForm){
         memberService.register(memberForm);
         return ResultVo.ok();
@@ -66,7 +62,7 @@ public class MemberController {
      * 获取会员信息
      *
      */
-    @ApiOperation("获取会员信息")
+
     @GetMapping("/getMemberInfo")
     public ResultVo getMemberInfo(HttpServletRequest request){
         //调用jwt工具类的方法，根据Request对象获取头信息，返回用户id
@@ -77,7 +73,6 @@ public class MemberController {
         return ResultVo.ok().data("member",member);
     }
 
-    @ApiOperation("根据会员id获取用户信息")
     @GetMapping("/getMemberInfoOrder/{id}")
     public MemberOrderVo getMemberInfoOrderById(@PathVariable String id){
         Member member = memberService.getById(id);

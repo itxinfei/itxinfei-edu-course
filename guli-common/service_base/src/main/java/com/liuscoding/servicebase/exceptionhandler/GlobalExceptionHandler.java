@@ -17,7 +17,6 @@ import java.io.IOException;
 @Slf4j
 public class GlobalExceptionHandler {
 
-
     /**
      * 指定出现什么异常执行这个方法
      */
@@ -26,7 +25,6 @@ public class GlobalExceptionHandler {
         e.printStackTrace();
         return ResultVo.error().message("服务器又耍流氓了..");
     }
-
 
     /**
      * 自定义异常处理

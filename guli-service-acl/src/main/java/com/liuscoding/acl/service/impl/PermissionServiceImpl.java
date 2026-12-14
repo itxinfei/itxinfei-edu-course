@@ -2,7 +2,7 @@ package com.liuscoding.acl.service.impl;
 
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.liuscoding.acl.entity.Permission;
 import com.liuscoding.acl.entity.RolePermission;
 import com.liuscoding.acl.entity.User;
@@ -32,10 +32,10 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
 
     @Autowired
     private RolePermissionService rolePermissionService;
-    
+
     @Autowired
     private UserService userService;
-    
+
     //获取全部菜单
     @Override
     public List<Permission> queryAllMenu() {
@@ -75,7 +75,6 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
             }
         }
 
-
         List<Permission> permissionList = bulid(allPermissionList);
         return permissionList;
     }
@@ -86,12 +85,10 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
 
         rolePermissionService.remove(new QueryWrapper<RolePermission>().eq("role_id", roleId));
 
-  
-
         List<RolePermission> rolePermissionList = new ArrayList<>();
         for(String permissionId : permissionIds) {
             if(StringUtils.isEmpty(permissionId)) continue;
-      
+
             RolePermission rolePermission = new RolePermission();
             rolePermission.setRoleId(roleId);
             rolePermission.setPermissionId(permissionId);
@@ -202,7 +199,6 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
         }
         return treeNode;
     }
-
 
     //========================递归查询所有菜单================================================
     //获取全部菜单

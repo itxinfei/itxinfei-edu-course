@@ -1,7 +1,7 @@
 package com.liuscoding.edu.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.liuscoding.edu.entity.Course;
 import com.liuscoding.edu.model.form.CourseInfoForm;
 import com.liuscoding.edu.model.query.CourseQuery;

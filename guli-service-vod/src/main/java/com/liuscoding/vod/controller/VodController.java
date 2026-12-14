@@ -11,8 +11,6 @@ import com.liuscoding.servicebase.exceptionhandler.exception.GuiException;
 import com.liuscoding.vod.constants.InitAliyunClient;
 import com.liuscoding.vod.constants.VodConstants;
 import com.liuscoding.vod.service.VodService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -27,7 +25,6 @@ import java.util.Optional;
  * @create: 2020-05-14 14:45
  */
 
-@Api(tags = "阿里云视频服务")
 @RestController
 @RequestMapping("/eduvod/video")
 @CrossOrigin
@@ -39,7 +36,6 @@ public class VodController {
         this.vodService = vodService;
     }
 
-    @ApiOperation("上传视频到阿里云")
     @PostMapping("/uploadAliyunVideo")
     public ResultVo uploadAliyunVideo(MultipartFile file) throws IOException {
         Optional.ofNullable(file).orElseThrow(()-> GuiException.from(ResultCode.FILE_EMPTY));
@@ -47,8 +43,6 @@ public class VodController {
         return ResultVo.ok().data("videoId",videoId);
     }
 
-
-    @ApiOperation("根据视频id删除阿里云视频")
     @DeleteMapping("/removeAliyunVideo/{id}")
     public ResultVo removeAliyunVideo(@PathVariable String id){
         //初始化阿里云客户端对象
@@ -67,14 +61,12 @@ public class VodController {
         return ResultVo.ok();
     }
 
-    @ApiOperation("删除多个阿里云视频")
     @DeleteMapping("/deleteBatch")
     public ResultVo deleteBatch(@RequestParam("videoIdList") List<String> videoIdList){
         vodService.deleteBatch(videoIdList);
         return ResultVo.ok();
     }
 
-    @ApiOperation("根据视频id获取视频凭证")
     @GetMapping("/getPlayAuth/{id}")
     public ResultVo getPlayAuth(@PathVariable String id ){
 

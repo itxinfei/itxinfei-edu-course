@@ -1,6 +1,5 @@
 package com.liuscoding.edu.controller;
 
-
 import com.liuscoding.commonutils.result.ResultCode;
 import com.liuscoding.commonutils.vo.ResultVo;
 import com.liuscoding.edu.client.VodClient;
@@ -9,8 +8,6 @@ import com.liuscoding.edu.enums.EduResultCode;
 import com.liuscoding.edu.model.form.VideoForm;
 import com.liuscoding.edu.service.VideoService;
 import com.liuscoding.servicebase.exceptionhandler.exception.GuiException;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/edu/video")
 //@CrossOrigin
-@Api(tags = "课程视频管理")
+
 public class VideoController {
 
     private final VideoService videoService;
@@ -38,7 +35,6 @@ public class VideoController {
         this.vodClient = vodClient;
     }
 
-    @ApiOperation("添加课程视频")
     @PostMapping("/addVideo")
     public ResultVo addVideo(@RequestBody VideoForm videoForm){
         Video video = new Video();
@@ -51,7 +47,6 @@ public class VideoController {
         return  ResultVo.ok();
     }
 
-    @ApiOperation("更新小节")
     @PutMapping("/updateVideo")
     public ResultVo updateVideo(@RequestBody VideoForm videoForm){
         Video video = new Video();
@@ -64,14 +59,12 @@ public class VideoController {
         return  ResultVo.ok();
     }
 
-    @ApiOperation("根据id查询小节")
     @GetMapping("/{id}")
     public ResultVo getVideoById(@PathVariable String id){
         Video video = videoService.getById(id);
         return ResultVo.ok().data("video",video);
     }
 
-    @ApiOperation("根据id删除视频")
     @DeleteMapping("/{id}")
     /**
      * 删除小节，同时删除对应的阿里云视频

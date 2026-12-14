@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.liuscoding.cms.entity.CrmBanner;
 import com.liuscoding.cms.mapper.CrmBannerMapper;
 import com.liuscoding.cms.service.CrmBannerService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
@@ -34,6 +34,6 @@ public class CrmBannerServiceImpl extends ServiceImpl<CrmBannerMapper, CrmBanner
         LambdaQueryWrapper<CrmBanner> bannerQuery = new LambdaQueryWrapper<>();
         bannerQuery.orderByDesc(CrmBanner::getId);
         bannerQuery.last("limit 3");
-        return list(null);
+        return list(bannerQuery);
     }
 }

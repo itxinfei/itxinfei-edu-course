@@ -45,10 +45,8 @@ public enum ResultCode implements IResultCode {
 
     PARAMS_ERROR(20020, "参数校验失败");
 
-
     private Integer code;
 
     private String msg;
-
 
 }

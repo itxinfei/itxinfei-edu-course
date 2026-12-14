@@ -7,7 +7,6 @@ import com.liuscoding.edu.entity.Course;
 import com.liuscoding.edu.entity.Teacher;
 import com.liuscoding.edu.service.CourseService;
 import com.liuscoding.edu.service.TeacherService;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,8 +31,6 @@ public class TeacherFrontController {
         this.courseService = courseService;
     }
 
-
-    @ApiOperation("讲师C端分页查询")
     @GetMapping("/getTeacherInfoList/{page}/{size}")
     public ResultVo getTeacherFrontList(@PathVariable long page ,@PathVariable long size){
 
@@ -43,7 +40,6 @@ public class TeacherFrontController {
         return ResultVo.ok().data("page",teacherPage);
     }
 
-    @ApiOperation("讲师详情的功能")
     @GetMapping("/getTeacherFrontInfo/{teacherId}")
     public ResultVo getTeacherFront(@PathVariable String teacherId){
 

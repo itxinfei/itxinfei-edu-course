@@ -80,7 +80,6 @@ public class WxApiController {
     @GetMapping("/callback")
     public String callBack(String code,String state){
 
-
         try {
             //1.获取code值，临时票据，类似于验证码
             //2.拿着code请求，微信固定的地址，得到两个值 access_token 和openId

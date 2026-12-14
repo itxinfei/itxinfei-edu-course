@@ -1,6 +1,5 @@
 package com.liuscoding.acl.service.impl;
 
-
 import com.liuscoding.acl.entity.User;
 import com.liuscoding.acl.service.PermissionService;
 import com.liuscoding.acl.service.UserService;
@@ -13,7 +12,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
 
 /**
  * <p>

@@ -1,11 +1,8 @@
 package com.liuscoding.cms.controller;
 
-
 import com.liuscoding.cms.entity.CrmBanner;
 import com.liuscoding.cms.service.CrmBannerService;
 import com.liuscoding.commonutils.vo.ResultVo;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,7 +19,7 @@ import java.util.List;
  * @since 2020-05-15
  */
 @RestController
-@Api(tags = "Banner前端管理")
+
 @RequestMapping("/cms/bannerFront")
 @CrossOrigin
 public class BannerFrontController {
@@ -32,7 +29,6 @@ public class BannerFrontController {
         this.crmBannerService = crmBannerService;
     }
 
-    @ApiOperation("查询所有的Banner")
     @GetMapping("/getAllBanner")
     public ResultVo getAllBanner(){
         List<CrmBanner> bannerList = crmBannerService.selectAllBanner();

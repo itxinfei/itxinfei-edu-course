@@ -34,7 +34,6 @@ public class TestEasyExcel {
         EasyExcel.write(fileName,DemoData.class).sheet("学生列表").doWrite(data());
     }
 
-
     @Test
     public void read(){
         String fileName = "F:/write.xlsx";

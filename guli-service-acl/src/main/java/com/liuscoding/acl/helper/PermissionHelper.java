@@ -1,6 +1,5 @@
 package com.liuscoding.acl.helper;
 
-
 import com.liuscoding.acl.entity.Permission;
 
 import java.util.ArrayList;

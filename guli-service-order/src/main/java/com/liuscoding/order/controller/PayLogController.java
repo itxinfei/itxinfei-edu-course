@@ -1,11 +1,9 @@
 package com.liuscoding.order.controller;
 
-
 import com.liuscoding.commonutils.result.ResultCode;
 import com.liuscoding.commonutils.vo.ResultVo;
 import com.liuscoding.order.service.PayLogService;
 import com.liuscoding.servicebase.exceptionhandler.exception.GuiException;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,7 +28,6 @@ public class PayLogController {
         this.payLogService = payLogService;
     }
 
-    @ApiOperation("生成微信二维码的接口")
     @GetMapping("/createNative/{orderNo}")
     public ResultVo createWxNativePay(@PathVariable String orderNo){
         //返回的信息包括二维码地址，还需要其他的信息
@@ -39,7 +36,6 @@ public class PayLogController {
         return ResultVo.ok().data(map);
     }
 
-    @ApiOperation("查询订单的支付状态")
     @GetMapping("/queryPayStatus/{orderNo}")
     public ResultVo queryPayStatus(@PathVariable String orderNo){
         Optional.ofNullable(orderNo).orElseThrow(()-> GuiException.from(ResultCode.PARAMS_ERROR));

@@ -1,6 +1,6 @@
 package com.liuscoding.order.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.liuscoding.commonutils.model.vo.CourseOrderVo;
 import com.liuscoding.commonutils.model.vo.MemberOrderVo;
 import com.liuscoding.order.client.CourseClient;

@@ -35,7 +35,6 @@ public class MsmServiceImpl implements MsmService {
 //        keyId: LTAI4GLDi5URc75mnamqeXmQ
 //        keySecret: 5CKsFn3LmqojuNB5ly5GC38mZIjGDT
 
-
         if (StringUtils.isBlank(phone)){
             return false;
         }
@@ -50,7 +49,6 @@ public class MsmServiceImpl implements MsmService {
         request.setSysDomain("dysmsapi.aliyuncs.com");
         request.setSysVersion("2017-05-25");
         request.setSysAction("SendSms");
-
 
         //设置发送相关的参数
         //手机号
@@ -71,7 +69,6 @@ public class MsmServiceImpl implements MsmService {
             e.printStackTrace();
             return false;
         }
-
 
     }
 }

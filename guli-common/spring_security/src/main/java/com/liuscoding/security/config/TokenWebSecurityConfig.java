@@ -7,25 +7,29 @@ import com.liuscoding.security.security.DefaultPasswordEncoder;
 import com.liuscoding.security.security.TokenLogoutHandler;
 import com.liuscoding.security.security.TokenManager;
 import com.liuscoding.security.security.UnauthorizedEntryPoint;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.web.SecurityFilterChain;
 
 /**
  * <p>
- * Security配置类
+ * Security配置类（Spring Security 7：WebSecurityConfigurerAdapter 已移除，改为声明 SecurityFilterChain Bean）
  * </p>
  */
 @Configuration
 @EnableWebSecurity
-@EnableGlobalMethodSecurity(prePostEnabled = true)
-public class TokenWebSecurityConfig extends WebSecurityConfigurerAdapter {
+@EnableMethodSecurity(prePostEnabled = true)
+public class TokenWebSecurityConfig {
 
     private final UserDetailsService userDetailsService;
     private final TokenManager tokenManager;
@@ -43,46 +47,39 @@ public class TokenWebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     /**
      * 配置设置
-     *
-     * @param http
-     * @throws Exception
      */
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
-        http.exceptionHandling()
-                .authenticationEntryPoint(new UnauthorizedEntryPoint())
-                .and().csrf().disable()
-                .authorizeRequests()
-                .anyRequest().authenticated()
-                .and().logout().logoutUrl("/admin/acl/index/logout")
-                .addLogoutHandler(new TokenLogoutHandler(tokenManager, redisTemplate)).and()
-                .addFilter(new TokenLoginFilter(authenticationManager(), tokenManager, redisTemplate))
-                .addFilter(new TokenAuthenticationFilter(authenticationManager(), tokenManager, redisTemplate)).httpBasic();
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+                .exceptionHandling(handling -> handling.authenticationEntryPoint(new UnauthorizedEntryPoint()))
+                .csrf(AbstractHttpConfigurer::disable)
+                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                .logout(logout -> logout.logoutUrl("/admin/acl/index/logout")
+                        .addLogoutHandler(new TokenLogoutHandler(tokenManager, redisTemplate)))
+                .addFilter(new TokenLoginFilter(authenticationManager(http), tokenManager, redisTemplate))
+                .addFilter(new TokenAuthenticationFilter(authenticationManager(http), tokenManager, redisTemplate))
+                .httpBasic(Customizer.withDefaults());
+        return http.build();
     }
 
     /**
      * 密码处理
-     *
-     * @param auth
-     * @throws Exception
      */
-    @Override
-    public void configure(AuthenticationManagerBuilder auth) throws Exception {
-        auth.userDetailsService(userDetailsService).passwordEncoder(defaultPasswordEncoder);
+    @Bean
+    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+        AuthenticationManagerBuilder builder = http.getSharedObject(AuthenticationManagerBuilder.class);
+        builder.userDetailsService(userDetailsService).passwordEncoder(defaultPasswordEncoder);
+        return builder.build();
     }
 
     /**
      * 配置哪些请求不拦截
-     *
-     * @param web
-     * @throws Exception
      */
-    @Override
-    public void configure(WebSecurity web) throws Exception {
-        web.ignoring().antMatchers("/api/**",
-                "/swagger-resources/**", "/webjars/**", "/v2/**", "/swagger-ui.html/**", "/doc.html/**"
+    @Bean
+    public WebSecurityCustomizer webSecurityCustomizer() {
+        return web -> web.ignoring().requestMatchers(
+                "/api/**", "/swagger-resources/**", "/webjars/**", "/v2/**",
+                "/swagger-ui.html/**", "/doc.html/**"
         );
-//        web.ignoring().antMatchers("/*/**"
-//        );
     }
 }

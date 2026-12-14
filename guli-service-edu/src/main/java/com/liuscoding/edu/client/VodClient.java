@@ -29,7 +29,6 @@ public interface VodClient {
     @DeleteMapping("/eduvod/video/removeAliyunVideo/{id}")
      ResultVo removeAliyunVideo(@PathVariable("id") String id);
 
-
     /**
      * 定义调用多个视频的方法
      * @param videoIdList  多个视频id

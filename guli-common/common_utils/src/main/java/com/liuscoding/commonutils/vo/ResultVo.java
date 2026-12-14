@@ -2,8 +2,6 @@ package com.liuscoding.commonutils.vo;
 
 import com.liuscoding.commonutils.result.IResultCode;
 import com.liuscoding.commonutils.result.ResultCode;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.HashMap;
@@ -13,20 +11,16 @@ import java.util.Map;
  * @className: ResultVo
  * @description: 统一返回结果的类
  */
-@ApiModel("统一返回结果")
+
 @Data
 public class ResultVo {
 
-    @ApiModelProperty("是否成功")
     private Boolean success;
 
-    @ApiModelProperty("返回码")
     private Integer code;
 
-    @ApiModelProperty("返回信息")
     private String message;
 
-    @ApiModelProperty("返回数据")
     private Map<String, Object> data = new HashMap<>();
 
     /**
@@ -60,7 +54,6 @@ public class ResultVo {
         resultVo.setMessage(ResultCode.ERROR.getMsg());
         return resultVo;
     }
-
 
     public ResultVo success(Boolean success) {
         this.setSuccess(success);

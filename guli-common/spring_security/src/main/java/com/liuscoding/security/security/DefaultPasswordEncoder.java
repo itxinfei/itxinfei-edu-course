@@ -1,6 +1,5 @@
 package com.liuscoding.security.security;
 
-
 import com.liuscoding.commonutils.MD5;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;

@@ -3,7 +3,7 @@ package com.liuscoding.edu.service.impl;
 import com.liuscoding.edu.entity.CourseDescription;
 import com.liuscoding.edu.mapper.CourseDescriptionMapper;
 import com.liuscoding.edu.service.CourseDescriptionService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

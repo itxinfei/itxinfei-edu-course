@@ -1,6 +1,5 @@
 package com.liuscoding.security.filter;
 
-
 import com.liuscoding.commonutils.ResponseUtil;
 import com.liuscoding.commonutils.vo.ResultVo;
 import com.liuscoding.security.security.TokenManager;
@@ -13,10 +12,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 import org.springframework.util.StringUtils;
 
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -28,7 +27,7 @@ import java.util.List;
  * </p>
  */
 public class TokenAuthenticationFilter extends BasicAuthenticationFilter {
-    
+
     private TokenManager tokenManager;
     private RedisTemplate redisTemplate;
 

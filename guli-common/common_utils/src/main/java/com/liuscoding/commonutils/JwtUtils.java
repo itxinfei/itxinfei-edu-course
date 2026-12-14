@@ -1,16 +1,18 @@
 package com.liuscoding.commonutils;
 
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 import org.springframework.util.StringUtils;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Date;
 
 /**
- *
+ * JWT 工具类（jjwt 0.12 线）
  */
 public class JwtUtils {
 
@@ -18,36 +20,40 @@ public class JwtUtils {
     public static final long EXPIRE = 1000 * 60 * 60 * 24; //token过期时间
     public static final String APP_SECRET = "ukc8BDbRigUDaY6pZFfWus2jZWLPHO"; //秘钥
 
+    /**
+     * 原密钥 31 字节，HS256 要求 >= 32 字节，统一用 SHA-256 派生，保持配置口令不变。
+     */
+    private static SecretKey key() {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256")
+                    .digest(APP_SECRET.getBytes(StandardCharsets.UTF_8));
+            return Keys.hmacShaKeyFor(digest);
+        } catch (Exception e) {
+            throw new IllegalStateException("无法派生 JWT 密钥", e);
+        }
+    }
+
     //生成token字符串的方法
     public static String getJwtToken(String id, String nickname) {
-
-        String JwtToken = Jwts.builder()
-                .setHeaderParam("typ", "JWT")
-                .setHeaderParam("alg", "HS256")
-
-                .setSubject("guli-user")
-                .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + EXPIRE))
-
-                .claim("id", id)  //设置token主体部分 ，存储用户信息
+        return Jwts.builder()
+                .subject("guli-user")
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + EXPIRE))
+                .claim("id", id)
                 .claim("nickname", nickname)
-
-                .signWith(SignatureAlgorithm.HS256, APP_SECRET)
+                .signWith(key(), Jwts.SIG.HS256)
                 .compact();
-
-        return JwtToken;
     }
 
     /**
      * 判断token是否存在与有效
-     *
-     * @param jwtToken
-     * @return
      */
     public static boolean checkToken(String jwtToken) {
-        if (StringUtils.isEmpty(jwtToken)) return false;
+        if (!StringUtils.hasLength(jwtToken)) {
+            return false;
+        }
         try {
-            Jwts.parser().setSigningKey(APP_SECRET).parseClaimsJws(jwtToken);
+            Jwts.parser().verifyWith(key()).build().parseSignedClaims(jwtToken);
         } catch (Exception e) {
             e.printStackTrace();
             return false;
@@ -57,15 +63,14 @@ public class JwtUtils {
 
     /**
      * 判断token是否存在与有效
-     *
-     * @param request
-     * @return
      */
     public static boolean checkToken(HttpServletRequest request) {
         try {
             String jwtToken = request.getHeader("token");
-            if (StringUtils.isEmpty(jwtToken)) return false;
-            Jwts.parser().setSigningKey(APP_SECRET).parseClaimsJws(jwtToken);
+            if (!StringUtils.hasLength(jwtToken)) {
+                return false;
+            }
+            Jwts.parser().verifyWith(key()).build().parseSignedClaims(jwtToken);
         } catch (Exception e) {
             e.printStackTrace();
             return false;
@@ -75,15 +80,14 @@ public class JwtUtils {
 
     /**
      * 根据token字符串获取会员id
-     *
-     * @param request
-     * @return
      */
     public static String getMemberIdByJwtToken(HttpServletRequest request) {
         String jwtToken = request.getHeader("token");
-        if (StringUtils.isEmpty(jwtToken)) return "";
-        Jws<Claims> claimsJws = Jwts.parser().setSigningKey(APP_SECRET).parseClaimsJws(jwtToken);
-        Claims claims = claimsJws.getBody();
+        if (!StringUtils.hasLength(jwtToken)) {
+            return "";
+        }
+        Claims claims = Jwts.parser().verifyWith(key()).build()
+                .parseSignedClaims(jwtToken).getPayload();
         return (String) claims.get("id");
     }
 }

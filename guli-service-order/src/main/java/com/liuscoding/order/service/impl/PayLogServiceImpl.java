@@ -2,7 +2,7 @@ package com.liuscoding.order.service.impl;
 
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.github.wxpay.sdk.WXPayUtil;
 import com.google.common.collect.Maps;
 import com.liuscoding.commonutils.result.ResultCode;
@@ -52,7 +52,6 @@ public class PayLogServiceImpl extends ServiceImpl<PayLogMapper, PayLog> impleme
         queryWrapper.eq(Order::getOrderNo,orderNo);
         Order order = orderService.getOne(queryWrapper);
 
-
         //2.使用map 生成微信二维码需要的参数
         Map<String,String> map = Maps.newHashMap();
 
@@ -68,11 +67,9 @@ public class PayLogServiceImpl extends ServiceImpl<PayLogMapper, PayLog> impleme
         map.put("notify_url", "http://guli.shop/api/order/weixinPay/weixinNotify\n");
         map.put("trade_type", "NATIVE");
 
-
         //3.发送httpclient请求，传递参数xml格式，微信支付提供的固定的地址
 
         HttpClient client = new HttpClient("https://api.mch.weixin.qq.com/pay/unifiedorder");
-
 
         try {
             //设置xml格式的参数
@@ -85,7 +82,6 @@ public class PayLogServiceImpl extends ServiceImpl<PayLogMapper, PayLog> impleme
             //4.得到发送请求返回的内容
             //返回内容 是使用xml格式返回
             String xml = client.getContent();
-
 
             //把xml格式转换成map集合，把map集合返回
             Map<String, String> resultMap = WXPayUtil.xmlToMap(xml);
@@ -123,7 +119,6 @@ public class PayLogServiceImpl extends ServiceImpl<PayLogMapper, PayLog> impleme
         m.put("mch_id", "1558950191");
         m.put("out_trade_no", orderNo);
         m.put("nonce_str", WXPayUtil.generateNonceStr());
-
 
         //2.发送httpClient
         HttpClient client = new HttpClient("https://api.mch.weixin.qq.com/pay/orderquery");

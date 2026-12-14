@@ -14,7 +14,6 @@ import lombok.Data;
 @AllArgsConstructor
 public class VideoVo {
 
-
     private  String id ;
 
     private String title;

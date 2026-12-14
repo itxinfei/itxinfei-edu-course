@@ -1,6 +1,5 @@
 package com.liuscoding.servicebase.exceptionhandler.exception;
 
-
 import com.liuscoding.commonutils.result.ResultCode;
 import lombok.Data;
 
@@ -15,7 +14,6 @@ public class GuiException extends RuntimeException {
     private Integer code;
 
     private String msg;
-
 
     public Integer getCode() {
         return code;
@@ -43,7 +41,6 @@ public class GuiException extends RuntimeException {
     public static GuiException from(ResultCode resultCode) {
         return new GuiException(resultCode.getCode(), resultCode.getMsg());
     }
-
 
     public static GuiException from(String msg) {
         return new GuiException(msg);

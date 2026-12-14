@@ -1,7 +1,7 @@
 package com.liuscoding.edu.service.impl;
 
 import com.alibaba.excel.EasyExcel;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.liuscoding.edu.entity.Subject;
 import com.liuscoding.edu.entity.excel.SubjectData;
 import com.liuscoding.edu.entity.subject.OneSubject;
@@ -36,7 +36,6 @@ public class SubjectServiceImpl extends ServiceImpl<SubjectMapper, Subject> impl
     @Override
     public void saveSubject(MultipartFile file,SubjectService subjectService) {
 
-
         try {
             //1.获取文件输入流
             InputStream inputStream = file.getInputStream();
@@ -48,7 +47,6 @@ public class SubjectServiceImpl extends ServiceImpl<SubjectMapper, Subject> impl
             e.printStackTrace();
         }
 
-
     }
 
     /**
@@ -58,7 +56,7 @@ public class SubjectServiceImpl extends ServiceImpl<SubjectMapper, Subject> impl
      */
     @Override
     public List<OneSubject> getAllOneAndTwoSubject() {
-        List<Subject> subjects = this.list(null);
+        List<Subject> subjects = this.list();
 
         /**
          * 所有的一级分类

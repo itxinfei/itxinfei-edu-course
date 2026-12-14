@@ -1,7 +1,7 @@
 package com.liuscoding.edu.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.liuscoding.commonutils.result.ResultCode;
 import com.liuscoding.edu.entity.Chapter;
 import com.liuscoding.edu.entity.Video;
@@ -54,7 +54,6 @@ public class ChapterServiceImpl extends ServiceImpl<ChapterMapper, Chapter> impl
                 .map(chapter -> new ChapterVo(chapter.getId(), chapter.getTitle()))
                 .collect(toList());
 
-
         //2.根据课程id查询课程里面所有的小节
         LambdaQueryWrapper<Video> videoQuery = new LambdaQueryWrapper();
         videoQuery.eq(Video::getCourseId,courseId);
@@ -83,7 +82,7 @@ public class ChapterServiceImpl extends ServiceImpl<ChapterMapper, Chapter> impl
         // 根据chapterId 查询小节表 ，如果查询有数据，不进行删除。
         LambdaQueryWrapper<Video> chapterQuery = new LambdaQueryWrapper<>();
         chapterQuery.eq(Video::getChapterId,chapterId);
-        int count = videoService.count(chapterQuery);
+        long count = videoService.count(chapterQuery);
         if (count>0){
             throw GuiException.from(ResultCode.DELETE_ERROR);
         }

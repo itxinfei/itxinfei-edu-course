@@ -1,6 +1,6 @@
 package com.liuscoding.edu.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.liuscoding.edu.entity.Subject;
 import com.liuscoding.edu.entity.subject.OneSubject;
 import org.springframework.web.multipart.MultipartFile;
@@ -24,12 +24,10 @@ public interface SubjectService extends IService<Subject> {
      */
     void saveSubject(MultipartFile file,SubjectService subjectService);
 
-
     /**
      *   查询所有一级分类和二级分类
      * @return 所有分类
      */
     List<OneSubject> getAllOneAndTwoSubject();
-
 
 }

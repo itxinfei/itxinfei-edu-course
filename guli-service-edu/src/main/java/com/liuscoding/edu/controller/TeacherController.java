@@ -1,6 +1,5 @@
 package com.liuscoding.edu.controller;
 
-
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -8,9 +7,6 @@ import com.liuscoding.commonutils.vo.ResultVo;
 import com.liuscoding.edu.entity.Teacher;
 import com.liuscoding.edu.model.query.TeacherQuery;
 import com.liuscoding.edu.service.TeacherService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.*;
@@ -30,7 +26,7 @@ import java.util.Objects;
  */
 @RestController
 @RequestMapping("/edu/teacher")
-@Api(tags = "讲师管理")
+
 //@CrossOrigin//解决跨域
 public class TeacherController {
 
@@ -46,14 +42,13 @@ public class TeacherController {
      * 1.查询讲师表的所有数据
      * @return List<Teacher>
      */
-    @ApiOperation("查询所有讲师列表")
+
     @GetMapping("/findAll")
     public ResultVo findAll(){
 
-        List<Teacher> teacherList = teacherService.list(null);
+        List<Teacher> teacherList = teacherService.list();
         return ResultVo.ok().data("items",teacherList);
     }
-
 
     /**
      * 2. 逻辑删除讲师的方法
@@ -61,8 +56,8 @@ public class TeacherController {
      * @return
      */
     @DeleteMapping("/{id}")
-    @ApiOperation("逻辑删除讲师")
-    public ResultVo deleteTeacher(@ApiParam(name = "id",required = true) @PathVariable String id){
+
+    public ResultVo deleteTeacher( @PathVariable String id){
         boolean result = teacherService.removeById(id);
         if(result){
            return ResultVo.ok();
@@ -71,10 +66,9 @@ public class TeacherController {
         }
     }
 
-    @ApiOperation("分页查询讲师（不带条件）")
     @GetMapping("/pageTeacher/{page}/{size}")
-    public ResultVo pageTeacher(@ApiParam(value = "page",defaultValue = "1") @PathVariable("page") int page,
-                                @ApiParam(value = "size",defaultValue = "10")@PathVariable("size") int size){
+    public ResultVo pageTeacher( @PathVariable("page") int page,
+                                @PathVariable("size") int size){
 
         //1.创建page对象
         //调用方法时候，底层封装，把分页所有数据封装到pageTeacher对象里面
@@ -89,7 +83,6 @@ public class TeacherController {
         return ResultVo.ok().data(map);
     }
 
-
     /**
      * 教师分页带条件查询
      * @param page 当前页
@@ -97,10 +90,9 @@ public class TeacherController {
      * @return   ResultVo
      */
 
-    @ApiOperation("讲师分页查询带条件")
     @PostMapping("/pageTeacherCondition/{page}/{size}")
-    public ResultVo pageTeacherCondition(@ApiParam(value = "page",defaultValue = "1") @PathVariable("page") int page,
-                                         @ApiParam(value = "size",defaultValue = "10")@PathVariable("size") int size,
+    public ResultVo pageTeacherCondition( @PathVariable("page") int page,
+                                         @PathVariable("size") int size,
                                          @RequestBody TeacherQuery teacherQuery){
         //创建page对象
         IPage<Teacher> pageTeacher = new Page<>(page,size);
@@ -120,13 +112,12 @@ public class TeacherController {
     }
 
     @GetMapping("/getTeacher/{id}")
-    @ApiOperation("根据讲师id进行查询")
-    public ResultVo getTeacher(@ApiParam(value = "id",required = true) @PathVariable("id") String id){
+
+    public ResultVo getTeacher( @PathVariable("id") String id){
         Teacher teacher = teacherService.getById(id);
         return ResultVo.ok().data("teacher",teacher);
     }
 
-    @ApiOperation("修改讲师功能")
     @PutMapping("/updateTeacher/{id}")
     public ResultVo updateTeacher(@PathVariable String id,@RequestBody Teacher teacher){
 
@@ -147,7 +138,7 @@ public class TeacherController {
      * @param teacher
      * @return ResultVo
      */
-    @ApiOperation("添加讲师")
+
     @PostMapping("addTeacher")
     public ResultVo addTeacher(@RequestBody Teacher teacher){
 

@@ -1,7 +1,7 @@
 package com.liuscoding.edu.service;
 
 import com.liuscoding.edu.entity.Chapter;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.liuscoding.edu.model.vo.ChapterVo;
 
 import java.util.List;
@@ -22,7 +22,6 @@ public interface ChapterService extends IService<Chapter> {
      * @return  章节小节
      */
     List<ChapterVo> getChapterVideoByCourseId(String courseId);
-
 
     /**
      * 根据id删除章节

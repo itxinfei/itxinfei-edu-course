@@ -1,7 +1,7 @@
 package com.liuscoding.order.service;
 
 import com.liuscoding.order.entity.Order;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 /**
  * <p>

@@ -17,9 +17,6 @@ public enum CourseStatusEnum {
 
     NORMAL("Normal");
 
-
     private String desc;
-
-
 
 }

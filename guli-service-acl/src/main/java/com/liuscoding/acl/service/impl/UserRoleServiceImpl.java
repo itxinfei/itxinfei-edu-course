@@ -1,7 +1,6 @@
 package com.liuscoding.acl.service.impl;
 
-
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.liuscoding.acl.entity.UserRole;
 import com.liuscoding.acl.mapper.UserRoleMapper;
 import com.liuscoding.acl.service.UserRoleService;

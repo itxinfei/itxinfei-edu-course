@@ -1,7 +1,7 @@
 package com.liuscoding.ucenter.service;
 
 import com.liuscoding.ucenter.entity.Member;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.liuscoding.ucenter.model.form.MemberForm;
 
 /**

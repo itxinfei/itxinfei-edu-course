@@ -50,7 +50,4 @@ public enum EduResultCode implements IResultCode {
 
     private String msg;
 
-
-
-
 }

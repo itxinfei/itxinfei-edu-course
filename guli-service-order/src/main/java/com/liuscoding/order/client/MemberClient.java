@@ -10,8 +10,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Component
 public interface MemberClient {
 
-
-
     /**
      * 根据会员id  查询会员信息
      * @param  id 会员id

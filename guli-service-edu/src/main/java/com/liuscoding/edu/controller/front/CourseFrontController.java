@@ -11,13 +11,11 @@ import com.liuscoding.edu.model.vo.ChapterVo;
 import com.liuscoding.edu.model.vo.CourseWebVo;
 import com.liuscoding.edu.service.ChapterService;
 import com.liuscoding.edu.service.CourseService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Map;
 
@@ -28,7 +26,6 @@ import java.util.Map;
  * @create: 2020-05-17 11:20
  */
 
-@Api(tags = "课程C端服务")
 @RestController
 @RequestMapping("/edu/courseFront")
 @CrossOrigin
@@ -46,7 +43,6 @@ public class CourseFrontController {
         this.ordersClient = ordersClient;
     }
 
-    @ApiOperation("条件分页查询课程")
     @PostMapping("/getFrontCourse/{page}/{size}")
     public ResultVo getFrontCourseList(@PathVariable long page,@PathVariable long size,
          CourseQuery courseQuery
@@ -56,7 +52,6 @@ public class CourseFrontController {
         return ResultVo.ok().data(map);
     }
 
-    @ApiOperation("根据课程id，查询课程信息")
     @GetMapping("/getFrontCourseInfo/{courseId}")
     public ResultVo getFrontCourseInfo(@PathVariable String courseId, HttpServletRequest request){
         //根据课程id，查询课程的基本信息
@@ -74,9 +69,8 @@ public class CourseFrontController {
         return ResultVo.ok().data("courseWebVo",courseWebVo).data("chapterVoList",chapterVoList).data("isBuy",buyCourse);
     }
 
-
     @GetMapping("/getCourseInfoOrder/{id}")
-    @ApiOperation(("根据课程id查询课程基本信息（远程调用）"))
+
     public CourseOrderVo getCourseInfoOrder(@PathVariable String id){
         CourseWebVo courseWebVo = courseService.getBaseCourseInfo(id);
         CourseOrderVo courseOrderVo = new CourseOrderVo();

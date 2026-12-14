@@ -11,7 +11,6 @@ public interface IResultCode {
      */
     Integer getCode();
 
-
     /**
      * 获取响应信息
      *

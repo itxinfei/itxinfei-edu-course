@@ -1,7 +1,7 @@
 package com.liuscoding.order.service;
 
 import com.liuscoding.order.entity.PayLog;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 import java.util.Map;
 

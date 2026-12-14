@@ -1,7 +1,7 @@
 package com.liuscoding.edu.service;
 
 import com.liuscoding.edu.entity.Video;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 /**
  * <p>

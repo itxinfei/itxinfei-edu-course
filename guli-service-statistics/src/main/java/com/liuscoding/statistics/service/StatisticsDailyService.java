@@ -1,7 +1,7 @@
 package com.liuscoding.statistics.service;
 
 import com.liuscoding.statistics.entity.StatisticsDaily;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 import java.util.Map;
 

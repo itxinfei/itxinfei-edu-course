@@ -36,7 +36,6 @@ public class SubjectExcelListener extends AnalysisEventListener<SubjectData> {
 
     private SubjectService subjectService;
 
-
     /**
      * 读取excel内容，一行一行进行读取
      * @param subjectData
@@ -47,7 +46,6 @@ public class SubjectExcelListener extends AnalysisEventListener<SubjectData> {
 
         System.out.println("-----------"+ subjectData);
         subjectData = Optional.ofNullable(subjectData).orElseThrow(() -> GuiException.from(ResultCode.FILE_IS_EMPTY));
-
 
         //添加一级科目,不存在，则添加
         Subject oneSubject = getOneSubjectByName(subjectService, subjectData.getOneSubjectName());
@@ -75,15 +73,12 @@ public class SubjectExcelListener extends AnalysisEventListener<SubjectData> {
             subjectService.save(twoSubject);
         }
 
-
-
     }
 
     @Override
     public void doAfterAllAnalysed(AnalysisContext analysisContext) {
 
     }
-
 
     /**
      *  根据名称查询一级科目是否存在
@@ -97,7 +92,6 @@ public class SubjectExcelListener extends AnalysisEventListener<SubjectData> {
         query.eq(Subject::getParentId,"0");
         return subjectService.getOne(query);
     }
-
 
     /**
      *  根据名称查询二级科目是否存在

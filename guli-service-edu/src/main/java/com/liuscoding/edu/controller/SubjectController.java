@@ -1,14 +1,11 @@
 package com.liuscoding.edu.controller;
 
-
 import com.liuscoding.commonutils.result.ResultCode;
 import com.liuscoding.commonutils.vo.ResultVo;
 import com.liuscoding.edu.entity.subject.OneSubject;
 import com.liuscoding.edu.enums.EduResultCode;
 import com.liuscoding.edu.service.SubjectService;
 import com.liuscoding.servicebase.exceptionhandler.exception.GuiException;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,7 +23,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/edu/subject")
 //@CrossOrigin
-@Api(tags = "课程科目管理")
+
 public class SubjectController {
 
     private final SubjectService subjectService;
@@ -35,9 +32,8 @@ public class SubjectController {
         this.subjectService = subjectService;
     }
 
-
     @PostMapping("/addSubject")
-    @ApiOperation("上传Excel添加科目")
+
     public ResultVo addSubject(MultipartFile file){
 
         file = Optional.ofNullable(file).orElseThrow(() -> GuiException.from(ResultCode.FILE_EMPTY));
@@ -46,8 +42,6 @@ public class SubjectController {
         return ResultVo.ok();
     }
 
-
-    @ApiOperation("获取所有分类")
     @GetMapping("/findAllSubject")
     public ResultVo findAllSubject(){
         List<OneSubject> allOneAndTwoSubject = subjectService.getAllOneAndTwoSubject();
