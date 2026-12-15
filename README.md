@@ -1,5 +1,7 @@
 # 心飞课堂 · B2C 在线教育全栈项目
 
+> 官网：<https://itxinfei-edu-course.pages.dev/> ｜ 演示：<https://itxinfei-edu-course.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-edu-course> · <https://github.com/itxinfei/itxinfei-edu-course>
+
 <a href="https://gitee.com/itxinfei/itxinfei-edu-course/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-edu-course/badge/star.svg?theme=gvp" alt="star"></a>
 <a href="https://gitee.com/itxinfei/itxinfei-edu-course/members"><img src="https://gitee.com/itxinfei/itxinfei-edu-course/badge/fork.svg?theme=gvp" alt="fork"></a>
 ![Java](https://img.shields.io/badge/Java-25-2563eb?style=flat-square)
