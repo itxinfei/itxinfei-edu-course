@@ -1,0 +1,7 @@
+# 站点路径规则（Cloudflare Pages）
+# GitHub Pages 天然带 /itxinfei-edu-course/ 前缀，Cloudflare 以 docs/ 为站点根，这里映射回根。
+# 顺序敏感：首条命中即生效。
+
+/itxinfei-edu-course/       /            200
+/itxinfei-edu-course        /itxinfei-edu-course/      301
+/itxinfei-edu-course/*      /:splat       200
