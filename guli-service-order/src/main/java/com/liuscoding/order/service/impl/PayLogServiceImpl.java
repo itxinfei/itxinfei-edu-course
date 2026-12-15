@@ -55,7 +55,7 @@ public class PayLogServiceImpl extends ServiceImpl<PayLogMapper, PayLog> impleme
         //2.使用map 生成微信二维码需要的参数
         Map<String,String> map = Maps.newHashMap();
 
-        map.put("appid","wx74862e0dfcf69954");
+        map.put("appid","YOUR_WX_APPID");
         map.put("mch_id", "1558950191");
         map.put("nonce_str", WXPayUtil.generateNonceStr());
         //课程标题
@@ -115,7 +115,7 @@ public class PayLogServiceImpl extends ServiceImpl<PayLogMapper, PayLog> impleme
 
         //1、封装参数
         Map m = new HashMap<>(16);
-        m.put("appid", "wx74862e0dfcf69954");
+        m.put("appid", "YOUR_WX_APPID");
         m.put("mch_id", "1558950191");
         m.put("out_trade_no", orderNo);
         m.put("nonce_str", WXPayUtil.generateNonceStr());

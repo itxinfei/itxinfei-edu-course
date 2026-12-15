@@ -21,5 +21,5 @@ aliyun:
       keyid: ${ALIYUN_ACCESS_KEY:}
       keysecret: ${ALIYUN_SECRET_KEY:}
       #bucket可以在控制台创建，也可以使用java代码创建
-      bucketname: edu-lius
+      bucketname: YOUR_OSS_BUCKET
 

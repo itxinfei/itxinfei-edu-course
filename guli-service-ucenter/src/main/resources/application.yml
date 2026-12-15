@@ -53,7 +53,7 @@ feign:
 wx:
   open:
     # 微信开放平台appId
-    appId: wxed9954c01bb89b47
+    appId: YOUR_WX_APPID
     # 微信开放平台 appsecret
     appSecret: a7482517235173ddb4083788de60b90e
     # 微信开放平台 重定向url
