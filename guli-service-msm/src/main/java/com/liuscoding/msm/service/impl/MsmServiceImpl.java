@@ -32,14 +32,14 @@ public class MsmServiceImpl implements MsmService {
     @Override
     public boolean send(Map<String, Object> param, String phone) {
 
-//        keyId: LTAI4GLDi5URc75mnamqeXmQ
-//        keySecret: 5CKsFn3LmqojuNB5ly5GC38mZIjGDT
+//        keyId: YOUR_ALIYUN_ACCESS_KEY
+//        keySecret: YOUR_ALIYUN_SECRET_KEY
 
         if (StringUtils.isBlank(phone)){
             return false;
         }
         DefaultProfile profile =
-                DefaultProfile.getProfile("default", "LTAI4GLDi5URc75mnamqeXmQ", "5CKsFn3LmqojuNB5ly5GC38mZIjGDT");
+                DefaultProfile.getProfile("default", "YOUR_ALIYUN_ACCESS_KEY", "YOUR_ALIYUN_SECRET_KEY");
         IAcsClient client = new DefaultAcsClient(profile);
 
         //设置相关固定的参数

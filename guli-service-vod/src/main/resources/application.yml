@@ -21,6 +21,6 @@ spring:
 aliyun:
   vod:
     file:
-      keyId: LTAI4GLDi5URc75mnamqeXmQ
-      keySecret: 5CKsFn3LmqojuNB5ly5GC38mZIjGDT
+      keyId: ${ALIYUN_ACCESS_KEY:}
+      keySecret: ${ALIYUN_SECRET_KEY:}
 

@@ -17,8 +17,8 @@ import java.util.List;
 
 public class TestVod {
     public static void main(String[] args) throws Exception {
-        String accessKeyId = "LTAI4GLDi5URc75mnamqeXmQ";
-        String accessKeySecret = "5CKsFn3LmqojuNB5ly5GC38mZIjGDT";
+        String accessKeyId = "YOUR_ALIYUN_ACCESS_KEY";
+        String accessKeySecret = "YOUR_ALIYUN_SECRET_KEY";
 
 //        String title = "6 - What If I Want to Move Faster - upload by sdk";   //上传之后文件名称
 //        String fileName = "E:/6 - What If I Want to Move Faster.mp4";  //本地文件路径和名称
@@ -52,7 +52,7 @@ public class TestVod {
     //1 根据视频iD获取视频播放凭证
     public static void getPlayAuth() throws Exception{
 
-        DefaultAcsClient client = InitObject.initVodClient("LTAI4GLDi5URc75mnamqeXmQ", "5CKsFn3LmqojuNB5ly5GC38mZIjGDT");
+        DefaultAcsClient client = InitObject.initVodClient("YOUR_ALIYUN_ACCESS_KEY", "YOUR_ALIYUN_SECRET_KEY");
 
         GetVideoPlayAuthRequest request = new GetVideoPlayAuthRequest();
         GetVideoPlayAuthResponse response = new GetVideoPlayAuthResponse();
@@ -65,7 +65,7 @@ public class TestVod {
     //1 根据视频iD获取视频播放地址
     public static void getPlayUrl() throws Exception{
         //创建初始化对象
-        DefaultAcsClient client = InitObject.initVodClient("LTAI4GLDi5URc75mnamqeXmQ", "5CKsFn3LmqojuNB5ly5GC38mZIjGDT");
+        DefaultAcsClient client = InitObject.initVodClient("YOUR_ALIYUN_ACCESS_KEY", "YOUR_ALIYUN_SECRET_KEY");
 
         //创建获取视频地址request和response
         GetPlayInfoRequest request = new GetPlayInfoRequest();

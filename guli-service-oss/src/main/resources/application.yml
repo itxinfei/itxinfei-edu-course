@@ -18,8 +18,8 @@ aliyun:
   oss:
     file:
       endpoint: oss-cn-shenzhen.aliyuncs.com
-      keyid: LTAI4GLDi5URc75mnamqeXmQ
-      keysecret: 5CKsFn3LmqojuNB5ly5GC38mZIjGDT
+      keyid: ${ALIYUN_ACCESS_KEY:}
+      keysecret: ${ALIYUN_SECRET_KEY:}
       #bucket可以在控制台创建，也可以使用java代码创建
       bucketname: edu-lius
 
