@@ -2,6 +2,7 @@ package com.liuscoding.commonutils;
 
 import tools.jackson.databind.ObjectMapper;
 import com.liuscoding.commonutils.vo.ResultVo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 
@@ -11,6 +12,7 @@ import java.io.IOException;
 /**
  *
  */
+@Slf4j
 public class ResponseUtil {
 
     public static void out(HttpServletResponse response, ResultVo r) {
@@ -20,7 +22,7 @@ public class ResponseUtil {
         try {
             mapper.writeValue(response.getWriter(), r);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("响应写出失败", e);
         }
     }
 }

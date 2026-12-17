@@ -29,6 +29,8 @@ import java.util.Objects;
 @RequestMapping("/api/ucenter/wx")
 public class WxApiController {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(WxApiController.class);
+
     private final MemberService memberService;
 
     public WxApiController(MemberService memberService) {
@@ -156,7 +158,7 @@ public class WxApiController {
             return "redirect:http://localhost:3000?token="+token;
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("微信登录回调处理失败", e);
 
             throw GuiException.from(ResultCode.LOGIN_ERROR);
         }

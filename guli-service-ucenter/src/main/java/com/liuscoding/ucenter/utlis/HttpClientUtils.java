@@ -49,6 +49,7 @@ public class HttpClientUtils {
 	public static final int connTimeout=10000;
 	public static final int readTimeout=10000;
 	public static final String charset="UTF-8";
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(HttpClientUtils.class);
 	private static HttpClient client = null;
 
 	static {
@@ -321,16 +322,16 @@ public class HttpClientUtils {
             map.put("name", "111");
             map.put("page", "222");
             String str= postForm("https://localhost:443/ssl/test.shtml",map,null, 10000, 10000);*/
-			System.out.println(str);
+			log.info(str);
 		} catch (ConnectTimeoutException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			log.error("连接超时", e);
 		} catch (SocketTimeoutException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			log.error("响应超时", e);
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			log.error("请求失败", e);
 		}
 	}
 

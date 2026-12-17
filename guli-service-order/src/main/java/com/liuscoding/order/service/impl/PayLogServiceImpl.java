@@ -32,6 +32,8 @@ import java.util.Map;
 @Service
 public class PayLogServiceImpl extends ServiceImpl<PayLogMapper, PayLog> implements PayLogService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PayLogServiceImpl.class);
+
     private final OrderService orderService;
 
     public PayLogServiceImpl(OrderService orderService) {
@@ -99,7 +101,7 @@ public class PayLogServiceImpl extends ServiceImpl<PayLogMapper, PayLog> impleme
             return dataMap;
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("生成微信支付二维码失败", e);
             throw GuiException.from(ResultCode.WXPAY_FAIL);
         }
     }

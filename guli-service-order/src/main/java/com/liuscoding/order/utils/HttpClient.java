@@ -32,6 +32,8 @@ import java.util.Map;
  *
  */
 public class HttpClient {
+
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(HttpClient.class);
 	private String url;
 	private Map<String, String> param;
 	private int statusCode;
@@ -152,7 +154,7 @@ public class HttpClient {
 				response.close();
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			log.error("HTTP 请求执行失败", e);
 		} finally {
 			httpClient.close();
 		}

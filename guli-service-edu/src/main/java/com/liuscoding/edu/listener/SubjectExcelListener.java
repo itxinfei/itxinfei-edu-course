@@ -11,6 +11,7 @@ import com.liuscoding.edu.service.SubjectService;
 import com.liuscoding.servicebase.exceptionhandler.exception.GuiException;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 import java.util.Objects;
@@ -25,6 +26,7 @@ import java.util.Optional;
 
 @AllArgsConstructor
 @NoArgsConstructor
+@Slf4j
 public class SubjectExcelListener extends AnalysisEventListener<SubjectData> {
 
     /**
@@ -44,7 +46,7 @@ public class SubjectExcelListener extends AnalysisEventListener<SubjectData> {
     @Override
     public void invoke(SubjectData subjectData, AnalysisContext analysisContext) {
 
-        System.out.println("-----------"+ subjectData);
+        log.info("读取到科目数据: {}", subjectData);
         subjectData = Optional.ofNullable(subjectData).orElseThrow(() -> GuiException.from(ResultCode.FILE_IS_EMPTY));
 
         //添加一级科目,不存在，则添加
@@ -110,7 +112,7 @@ public class SubjectExcelListener extends AnalysisEventListener<SubjectData> {
     @Override
     public void invokeHeadMap(Map<Integer, String> headMap, AnalysisContext context) {
 
-        System.out.println("head"+headMap);
+        log.info("表头: {}", headMap);
     }
 
 }

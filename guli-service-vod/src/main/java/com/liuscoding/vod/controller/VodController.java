@@ -30,6 +30,8 @@ import java.util.Optional;
 @CrossOrigin
 public class VodController {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(VodController.class);
+
     private final VodService vodService;
 
     public VodController(VodService vodService) {
@@ -54,7 +56,7 @@ public class VodController {
         try {
             client.getAcsResponse(deleteVideoRequest);
         } catch (ClientException e) {
-            e.printStackTrace();
+            log.error("删除阿里云视频失败", e);
             throw GuiException.from(ResultCode.DELETE_ERROR);
         }
 
@@ -84,7 +86,7 @@ public class VodController {
         try {
             acsResponse = client.getAcsResponse(authRequest);
         } catch (ClientException e) {
-            e.printStackTrace();
+            log.error("获取视频播放凭证失败", e);
             throw GuiException.from(ResultCode.GET_PLAYAUTH_FAIL);
         }
         String playAuth = acsResponse.getPlayAuth();

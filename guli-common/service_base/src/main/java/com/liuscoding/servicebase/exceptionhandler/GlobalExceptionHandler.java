@@ -22,7 +22,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     public ResultVo error(Exception e) {
-        e.printStackTrace();
+        log.error("服务器内部异常", e);
         return ResultVo.error().message("服务器又耍流氓了..");
     }
 

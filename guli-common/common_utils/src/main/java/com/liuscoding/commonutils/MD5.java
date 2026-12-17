@@ -1,11 +1,14 @@
 package com.liuscoding.commonutils;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
  *
  */
+@Slf4j
 public final class MD5 {
 
     public static String encrypt(String strSrc) {
@@ -26,13 +29,13 @@ public final class MD5 {
             }
             return new String(chars);
         } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
+            log.error("MD5 加密失败", e);
             throw new RuntimeException("MD5加密出错！！+" + e);
         }
     }
 
     public static void main(String[] args) {
-        System.out.println(MD5.encrypt("111111"));
+        log.info(MD5.encrypt("111111"));
     }
 
 }

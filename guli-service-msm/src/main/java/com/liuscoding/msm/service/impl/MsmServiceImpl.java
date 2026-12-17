@@ -22,6 +22,8 @@ import java.util.Map;
 @Service
 public class MsmServiceImpl implements MsmService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MsmServiceImpl.class);
+
     /**
      * 发送验证码
      *
@@ -66,7 +68,7 @@ public class MsmServiceImpl implements MsmService {
             boolean success = response.getHttpResponse().isSuccess();
             return success;
         }catch(Exception e) {
-            e.printStackTrace();
+            log.error("发送短信失败", e);
             return false;
         }
 

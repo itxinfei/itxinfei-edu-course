@@ -21,6 +21,9 @@ import java.util.UUID;
 
 @Service
 public class OssServiceImpl implements IOssService {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OssServiceImpl.class);
+
     /**
      * 上传头像到阿里云OSS
      *
@@ -75,7 +78,7 @@ public class OssServiceImpl implements IOssService {
             return url;
 
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("上传头像到阿里云OSS失败", e);
 
         }
         return null;

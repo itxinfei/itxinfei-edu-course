@@ -22,6 +22,9 @@ import java.util.List;
  */
 @Service
 public class VodServiceImpl implements VodService {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(VodServiceImpl.class);
+
     /**
      * 上传视频到阿里云
      *
@@ -62,7 +65,7 @@ public class VodServiceImpl implements VodService {
             //调用初始化对象的方法实现删除
             client.getAcsResponse(request);
         }catch(Exception e) {
-            e.printStackTrace();
+            log.error("批量删除阿里云视频失败", e);
             throw GuiException.from(ResultCode.DELETE_ERROR);
         }
     }

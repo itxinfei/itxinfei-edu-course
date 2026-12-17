@@ -16,6 +16,9 @@ import java.util.List;
  */
 
 public class TestVod {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TestVod.class);
+
     public static void main(String[] args) throws Exception {
         String accessKeyId = "YOUR_ALIYUN_ACCESS_KEY";
         String accessKeySecret = "YOUR_ALIYUN_SECRET_KEY";
@@ -60,7 +63,7 @@ public class TestVod {
         request.setVideoId("eb808e489e97466f83efcc71cd9c5afa");
 
         response = client.getAcsResponse(request);
-        System.out.println("playAuth:"+response.getPlayAuth());
+        log.info("playAuth:{}", response.getPlayAuth());
     }
     //1 根据视频iD获取视频播放地址
     public static void getPlayUrl() throws Exception{

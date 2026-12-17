@@ -3,6 +3,7 @@ package com.liuscoding.commonutils;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.StringUtils;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +15,7 @@ import java.util.Date;
 /**
  * JWT 工具类（jjwt 0.12 线）
  */
+@Slf4j
 public class JwtUtils {
 
     //常量
@@ -55,7 +57,7 @@ public class JwtUtils {
         try {
             Jwts.parser().verifyWith(key()).build().parseSignedClaims(jwtToken);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("token 校验失败", e);
             return false;
         }
         return true;
@@ -72,7 +74,7 @@ public class JwtUtils {
             }
             Jwts.parser().verifyWith(key()).build().parseSignedClaims(jwtToken);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("token 校验失败", e);
             return false;
         }
         return true;

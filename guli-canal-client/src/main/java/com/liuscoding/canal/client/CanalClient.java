@@ -21,6 +21,8 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 @Component
 public class CanalClient {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CanalClient.class);
+
     //sql队列
     private Queue<String> SQL_QUEUE = new ConcurrentLinkedQueue<>();
 
@@ -58,9 +60,9 @@ public class CanalClient {
                     }
                 }
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                log.error("canal 获取数据被中断", e);
             } catch (InvalidProtocolBufferException e) {
-                e.printStackTrace();
+                log.error("canal 消息解析失败", e);
             }
         } finally {
             connector.disconnect();
@@ -74,7 +76,7 @@ public class CanalClient {
         int size = SQL_QUEUE.size();
         for (int i = 0; i < size; i++) {
             String sql = SQL_QUEUE.poll();
-            System.out.println("[sql]----> " + sql);
+            log.info("[sql]----> {}", sql);
 
             this.execute(sql.toString());
         }
@@ -132,7 +134,7 @@ public class CanalClient {
                 SQL_QUEUE.add(sql.toString());
             }
         } catch (InvalidProtocolBufferException e) {
-            e.printStackTrace();
+            log.error("解析 canal 变更数据失败", e);
         }
     }
 
@@ -158,7 +160,7 @@ public class CanalClient {
                 SQL_QUEUE.add(sql.toString());
             }
         } catch (InvalidProtocolBufferException e) {
-            e.printStackTrace();
+            log.error("解析 canal 变更数据失败", e);
         }
     }
 
@@ -191,7 +193,7 @@ public class CanalClient {
                 SQL_QUEUE.add(sql.toString());
             }
         } catch (InvalidProtocolBufferException e) {
-            e.printStackTrace();
+            log.error("解析 canal 变更数据失败", e);
         }
     }
 
@@ -206,9 +208,9 @@ public class CanalClient {
             con = dataSource.getConnection();
             QueryRunner qr = new QueryRunner();
             int row = qr.execute(con, sql);
-            System.out.println("update: "+ row);
+            log.info("update: {}", row);
         } catch (SQLException e) {
-            e.printStackTrace();
+            log.error("模拟执行 sql 失败", e);
         } finally {
             DbUtils.closeQuietly(con);
         }

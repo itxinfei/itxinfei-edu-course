@@ -28,6 +28,8 @@ import java.util.stream.Collectors;
 @Service
 public class SubjectServiceImpl extends ServiceImpl<SubjectMapper, Subject> implements SubjectService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SubjectServiceImpl.class);
+
     /**
      * 保存科目
      *
@@ -44,7 +46,7 @@ public class SubjectServiceImpl extends ServiceImpl<SubjectMapper, Subject> impl
 
             EasyExcel.read(inputStream, SubjectData.class,new SubjectExcelListener(subjectService)).sheet().doRead();
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("读取科目 Excel 失败", e);
         }
 
     }

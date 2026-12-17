@@ -17,6 +17,8 @@ import java.util.Date;
 @Component
 public class ScheduledTask {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ScheduledTask.class);
+
     private final  StatisticsDailyService statisticsDailyService;
 
     public ScheduledTask(StatisticsDailyService statisticsDailyService) {
@@ -28,7 +30,7 @@ public class ScheduledTask {
      */
     // @Scheduled(cron = "0/5 * * * * ?")
     public void task(){
-        System.out.println("task执行");
+        log.info("task执行");
     }
 
     /**

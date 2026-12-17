@@ -15,6 +15,8 @@ import java.util.Map;
 
 public class ExcelListener extends AnalysisEventListener<DemoData> {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ExcelListener.class);
+
     /**
      * 一行一行读取excel的内容
      * @param demoData
@@ -22,7 +24,7 @@ public class ExcelListener extends AnalysisEventListener<DemoData> {
      */
     @Override
     public void invoke(DemoData demoData, AnalysisContext analysisContext) {
-        System.out.println("**** "  +  demoData);
+        log.info("读取数据: {}", demoData);
     }
 
     /**
@@ -39,7 +41,7 @@ public class ExcelListener extends AnalysisEventListener<DemoData> {
      * @param context
      */
     public void invokeHead(Map<Integer, CellData> headMap, AnalysisContext context) {
-        System.out.println("表头：" + headMap);
+        log.info("表头：{}", headMap);
     }
 
 }

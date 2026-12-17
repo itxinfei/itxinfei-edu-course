@@ -12,6 +12,8 @@ import java.util.Date;
  */
 public class DateUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DateUtil.class);
+
     private static final String dateFormat = "yyyy-MM-dd";
 
     /**
@@ -40,7 +42,7 @@ public class DateUtil {
     }
 
     public static void main(String[] args) {
-        System.out.println(DateUtil.formatDate(new Date()));
-        System.out.println(DateUtil.formatDate(DateUtil.addDays(new Date(), -1)));
+        log.info(DateUtil.formatDate(new Date()));
+        log.info(DateUtil.formatDate(DateUtil.addDays(new Date(), -1)));
     }
 }
