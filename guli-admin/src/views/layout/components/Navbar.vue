@@ -1,52 +1,50 @@
 <template>
-  <el-menu class="navbar" mode="horizontal">
-    <hamburger :toggle-click="toggleSideBar" :is-active="sidebar.opened" class="hamburger-container"/>
+  <el-menu class="navbar">
+    <hamburger :toggle-click="toggleSideBar" :is-active="sidebar.opened" class="hamburger-container" />
     <breadcrumb />
     <el-dropdown class="avatar-container" trigger="click">
       <div class="avatar-wrapper">
-        <img :src="avatar+'?imageView2/1/w/80/h/80'" class="user-avatar">
-        <i class="el-icon-caret-bottom"/>
+        <img :src="avatar + '?imageView2/1/w/80/h/80'" class="user-avatar">
+        <el-icon class="el-icon-caret-bottom"><CaretBottom /></el-icon>
       </div>
-      <el-dropdown-menu slot="dropdown" class="user-dropdown">
-        <router-link class="inlineBlock" to="/">
+      <template #dropdown>
+        <el-dropdown-menu class="user-dropdown">
           <el-dropdown-item>
-            Home
+            <router-link class="inlineBlock" to="/">
+              Home
+            </router-link>
           </el-dropdown-item>
-        </router-link>
-        <el-dropdown-item divided>
-          <span style="display:block;" @click="logout">LogOut</span>
-        </el-dropdown-item>
-      </el-dropdown-menu>
+          <el-dropdown-item divided>
+            <span style="display:block;" @click="logout">LogOut</span>
+          </el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
     </el-dropdown>
   </el-menu>
 </template>
 
-<script>
-import { mapGetters } from 'vuex'
-import Breadcrumb from '@/components/Breadcrumb'
-import Hamburger from '@/components/Hamburger'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useAppStore } from '@/store/app'
+import { useUserStore } from '@/store/user'
+import { CaretBottom } from '@element-plus/icons-vue'
+import Breadcrumb from '@/components/Breadcrumb/index.vue'
+import Hamburger from '@/components/Hamburger/index.vue'
 
-export default {
-  components: {
-    Breadcrumb,
-    Hamburger
-  },
-  computed: {
-    ...mapGetters([
-      'sidebar',
-      'avatar'
-    ])
-  },
-  methods: {
-    toggleSideBar() {
-      this.$store.dispatch('ToggleSideBar')
-    },
-    logout() {
-      this.$store.dispatch('LogOut').then(() => {
-        location.reload() // 为了重新实例化vue-router对象 避免bug
-      })
-    }
-  }
+const appStore = useAppStore()
+const userStore = useUserStore()
+const { sidebar } = storeToRefs(appStore)
+const avatar = computed(() => userStore.avatar)
+
+const toggleSideBar = () => {
+  appStore.toggleSideBar()
+}
+
+const logout = () => {
+  userStore.logoutAction().then(() => {
+    location.reload() // 为了重新实例化vue-router对象 避免bug
+  })
 }
 </script>
 
@@ -54,7 +52,6 @@ export default {
 .navbar {
   height: 50px;
   line-height: 50px;
-  border-radius: 0px !important;
   .hamburger-container {
     line-height: 58px;
     height: 50px;
@@ -92,4 +89,3 @@ export default {
   }
 }
 </style>
-

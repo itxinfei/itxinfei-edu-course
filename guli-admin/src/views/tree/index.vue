@@ -14,65 +14,68 @@
   </div>
 </template>
 
-<script>
-export default {
+<script setup lang="ts">
+import { ref, watch } from 'vue'
 
-  data() {
-    return {
-      filterText: '',
-      data2: [{
-        id: 1,
-        label: 'Level one 1',
-        children: [{
-          id: 4,
-          label: 'Level two 1-1',
-          children: [{
-            id: 9,
-            label: 'Level three 1-1-1'
-          }, {
-            id: 10,
-            label: 'Level three 1-1-2'
-          }]
-        }]
-      }, {
-        id: 2,
-        label: 'Level one 2',
-        children: [{
-          id: 5,
-          label: 'Level two 2-1'
-        }, {
-          id: 6,
-          label: 'Level two 2-2'
-        }]
-      }, {
-        id: 3,
-        label: 'Level one 3',
-        children: [{
-          id: 7,
-          label: 'Level two 3-1'
-        }, {
-          id: 8,
-          label: 'Level two 3-2'
-        }]
-      }],
-      defaultProps: {
-        children: 'children',
-        label: 'label'
-      }
-    }
-  },
-  watch: {
-    filterText(val) {
-      this.$refs.tree2.filter(val)
-    }
-  },
+interface TreeNode {
+  id: number
+  label: string
+  children?: TreeNode[]
+}
 
-  methods: {
-    filterNode(value, data) {
-      if (!value) return true
-      return data.label.indexOf(value) !== -1
-    }
-  }
+const filterText = ref('')
+interface TreeRef {
+  filter(word: string): void
+}
+const tree2 = ref<TreeRef>()
+
+const data2 = ref<TreeNode[]>([{
+  id: 1,
+  label: 'Level one 1',
+  children: [{
+    id: 4,
+    label: 'Level two 1-1',
+    children: [{
+      id: 9,
+      label: 'Level three 1-1-1'
+    }, {
+      id: 10,
+      label: 'Level three 1-1-2'
+    }]
+  }]
+}, {
+  id: 2,
+  label: 'Level one 2',
+  children: [{
+    id: 5,
+    label: 'Level two 2-1'
+  }, {
+    id: 6,
+    label: 'Level two 2-2'
+  }]
+}, {
+  id: 3,
+  label: 'Level one 3',
+  children: [{
+    id: 7,
+    label: 'Level two 3-1'
+  }, {
+    id: 8,
+    label: 'Level two 3-2'
+  }]
+}])
+
+const defaultProps = {
+  children: 'children',
+  label: 'label'
+} as const
+
+watch(filterText, (val) => {
+  tree2.value?.filter(val)
+})
+
+const filterNode = (value: string, data: TreeNode) => {
+  if (!value) return true
+  return data.label.indexOf(value) !== -1
 }
 </script>
-

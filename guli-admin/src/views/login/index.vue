@@ -18,13 +18,13 @@
           name="password"
           auto-complete="on"
           placeholder="password"
-          @keyup.enter.native="handleLogin" />
+          @keyup.enter="handleLogin" />
         <span class="show-pwd" @click="showPwd">
           <svg-icon icon-class="eye" />
         </span>
       </el-form-item>
       <el-form-item>
-        <el-button :loading="loading" type="primary" style="width:100%;" @click.native.prevent="handleLogin">
+        <el-button :loading="loading" type="primary" style="width:100%;" @click.prevent="handleLogin">
           Sign in
         </el-button>
       </el-form-item>
@@ -36,73 +36,74 @@
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
+import { reactive, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import type { FormInstance, FormRules } from 'element-plus'
 import { isvalidUsername } from '@/utils/validate'
+import { useUserStore } from '@/store/user'
 
-export default {
-  name: 'Login',
-  data() {
-    const validateUsername = (rule, value, callback) => {
-      if (!isvalidUsername(value)) {
-        callback(new Error('请输入正确的用户名'))
-      } else {
-        callback()
-      }
-    }
-    const validatePass = (rule, value, callback) => {
-      if (value.length < 5) {
-        callback(new Error('密码不能小于5位'))
-      } else {
-        callback()
-      }
-    }
-    return {
-      loginForm: {
-        username: 'admin',
-        password: 'admin'
-      },
-      loginRules: {
-        username: [{ required: true, trigger: 'blur', validator: validateUsername }],
-        password: [{ required: true, trigger: 'blur', validator: validatePass }]
-      },
-      loading: false,
-      pwdType: 'password',
-      redirect: undefined
-    }
-  },
-  watch: {
-    $route: {
-      handler: function(route) {
-        this.redirect = route.query && route.query.redirect
-      },
-      immediate: true
-    }
-  },
-  methods: {
-    showPwd() {
-      if (this.pwdType === 'password') {
-        this.pwdType = ''
-      } else {
-        this.pwdType = 'password'
-      }
-    },
-    handleLogin() {
-      this.$refs.loginForm.validate(valid => {
-        if (valid) {
-          this.loading = true
-          this.$store.dispatch('Login', this.loginForm).then(() => {
-            this.loading = false
-            this.$router.push({ path: this.redirect || '/' })
-          }).catch(() => {
-            this.loading = false
-          })
-        } else {
-          console.log('error submit!!')
-          return false
-        }
-      })
-    }
+const route = useRoute()
+const router = useRouter()
+const userStore = useUserStore()
+
+const loginForm = reactive({
+  username: 'admin',
+  password: 'admin'
+})
+
+const validateUsername = (_rule: unknown, value: string, callback: (err?: Error) => void) => {
+  if (!isvalidUsername(value)) {
+    callback(new Error('请输入正确的用户名'))
+  } else {
+    callback()
   }
+}
+
+const validatePass = (_rule: unknown, value: string, callback: (err?: Error) => void) => {
+  if (value.length < 5) {
+    callback(new Error('密码不能小于5位'))
+  } else {
+    callback()
+  }
+}
+
+const loginRules: FormRules = {
+  username: [{ required: true, trigger: 'blur', validator: validateUsername }],
+  password: [{ required: true, trigger: 'blur', validator: validatePass }]
+}
+
+const loginFormRef = ref<FormInstance>()
+const loading = ref(false)
+const pwdType = ref('password')
+const redirect = ref<string | undefined>(undefined)
+
+watch(() => route, (r: any) => {
+  redirect.value = r.query && r.query.redirect
+}, { immediate: true })
+
+const showPwd = () => {
+  if (pwdType.value === 'password') {
+    pwdType.value = ''
+  } else {
+    pwdType.value = 'password'
+  }
+}
+
+const handleLogin = () => {
+  loginFormRef.value?.validate((valid: boolean) => {
+    if (valid) {
+      loading.value = true
+      userStore.loginAction(loginForm).then(() => {
+        loading.value = false
+        router.push({ path: redirect.value || '/' })
+      }).catch(() => {
+        loading.value = false
+      })
+    } else {
+      console.log('error submit!!')
+    }
+  })
 }
 </script>
 
@@ -110,7 +111,7 @@ export default {
 $bg:#2d3a4b;
 $light_gray:#eee;
 
-/* reset element-ui css */
+/* reset element-plus css */
 .login-container {
   .el-input {
     display: inline-block;
@@ -124,10 +125,6 @@ $light_gray:#eee;
       padding: 12px 5px 12px 15px;
       color: $light_gray;
       height: 47px;
-      &:-webkit-autofill {
-        -webkit-box-shadow: 0 0 0px 1000px $bg inset !important;
-        -webkit-text-fill-color: #fff !important;
-      }
     }
   }
   .el-form-item {

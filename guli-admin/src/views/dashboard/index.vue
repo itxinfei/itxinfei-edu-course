@@ -5,18 +5,12 @@
   </div>
 </template>
 
-<script>
-import { mapGetters } from 'vuex'
+<script setup lang="ts">
+import { storeToRefs } from 'pinia'
+import { useUserStore } from '@/store/user'
 
-export default {
-  name: 'Dashboard',
-  computed: {
-    ...mapGetters([
-      'name',
-      'roles'
-    ])
-  }
-}
+const userStore = useUserStore()
+const { name, roles } = storeToRefs(userStore)
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
