@@ -76,7 +76,7 @@ ITXINFEI Edu Course is a B2C online-education full-stack practice project, split
 | Data storage | MySQL (`guli` schema), Redis (6379) |
 | Data sync | Canal binlog subscription (`guli-canal-client`) |
 | Object storage / video | Aliyun OSS, Aliyun VOD |
-| Frontend | Vue 3.5 + Element Plus 2.14 (`guli-admin`, migrated from Vue 2 to Vite), Nuxt learner site (course plan) |
+| Frontend | Vue 3.5 + Element Plus 2.14 (`itxinfei-edu-course-admin`, migrated from Vue 2 to Vite), Nuxt learner site (course plan) |
 | Tools | ECharts, POI, Easy Mock, Postman |
 
 Business and technical architecture diagrams are under `Doc/` (`心飞课堂业务架构.png`, `心飞课堂技术架构.png`).
@@ -85,14 +85,14 @@ Business and technical architecture diagrams are under `Doc/` (`心飞课堂业�
 
 **12 Maven modules**: `guli-api-gateway` (gateway), `guli-service-acl` (auth), `guli-service-cms` (content), `guli-service-edu` (courses), `guli-service-msm` (SMS), `guli-service-order` (orders), `guli-service-oss` (object storage), `guli-service-statistics` (statistics), `guli-service-ucenter` (user center), `guli-service-vod` (VOD), `guli-canal-client` (data sync), `guli-common` (shared module).
 
-**Frontend**: `guli-admin` (Vue 3 admin console).
+**Frontend**: `itxinfei-edu-course-admin` (Vue 3 admin console).
 
 ## Key numbers
 
 The figures come from the repository source structure and service configuration; they are structure/version statistics, not load-test data:
 
 - **12 Maven modules** (gateway + 11 business/common modules), **183 Java files**
-- `guli-admin` contains **24 Vue pages** (Vue 3.5 + Element Plus 2.14 + Vite)
+- `itxinfei-edu-course-admin` contains **24 Vue pages** (Vue 3.5 + Element Plus 2.14 + Vite)
 - **3 demo portals**: admin / student / teacher (`admin / demo123456`)
 - **4 core business domains**: course center / lecturer center / statistics / user center
 - Gateway port **8222**, MySQL schema `guli`, Redis port **6379**
@@ -105,7 +105,7 @@ The figures come from the repository source structure and service configuration;
 3. Start Nacos and update Nacos/database addresses in each service's `application.yml`.
 4. Run `mvn clean install` at the root to build all modules.
 5. Start `guli-common` and the `guli-service-*` modules in dependency order, then the gateway `guli-api-gateway` (8222).
-6. Frontend: `cd guli-admin && npm install && npm run dev`; the Nuxt learner site is started separately if available.
+6. Frontend: `cd itxinfei-edu-course-admin && npm install && npm run dev`; the Nuxt learner site is started separately if available.
 
 > This is a multi-service project with no one-click startup script; start services and frontends in dependency order.
 

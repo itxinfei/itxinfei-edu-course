@@ -76,7 +76,7 @@
 | 数据存储 | MySQL（`guli` 库）、Redis（6379） |
 | 数据同步 | Canal 订阅 binlog（`guli-canal-client`） |
 | 对象存储 / 视频 | 阿里云 OSS、阿里云视频点播 VOD |
-| 前端 | Vue 3.5 + Element Plus 2.14（管理端 `guli-admin`，已由 Vue2 迁移至 Vite）、Nuxt（前台，课件规划） |
+| 前端 | Vue 3.5 + Element Plus 2.14（管理端 `itxinfei-edu-course-admin`，已由 Vue2 迁移至 Vite）、Nuxt（前台，课件规划） |
 | 工具 | ECharts 图表、POI 批量导入、Easy Mock、Postman |
 
 业务架构图与技术架构图见仓库 `Doc/` 目录（`心飞课堂业务架构.png`、`心飞课堂技术架构.png`）。
@@ -85,14 +85,14 @@
 
 **微服务（12 个）**：`guli-api-gateway`（网关）、`guli-service-acl`（权限）、`guli-service-cms`（内容管理）、`guli-service-edu`（课程）、`guli-service-msm`（短信）、`guli-service-order`（订单）、`guli-service-oss`（对象存储）、`guli-service-statistics`（统计）、`guli-service-ucenter`（用户中心）、`guli-service-vod`（视频点播）、`guli-canal-client`（数据同步）、`guli-common`（公共模块）。
 
-**前端**：`guli-admin`（Vue 管理端）。
+**前端**：`itxinfei-edu-course-admin`（Vue 管理端）。
 
 ## 关键数字
 
 以下数字来自仓库源码结构与服务配置，可核对：
 
 - **12** 个 Maven 模块（含网关、11 个业务/公共模块），共 **183 个 Java 文件**
-- 管理端 `guli-admin` 含 **24 个 Vue 页面**（Vue 3.5 + Element Plus 2.14 + Vite）
+- 管理端 `itxinfei-edu-course-admin` 含 **24 个 Vue 页面**（Vue 3.5 + Element Plus 2.14 + Vite）
 - **3** 个演示端：教务后台 / 学员端 / 讲师端（`admin / demo123456`）
 - **4** 大业务模块（课程中心 / 讲师中心 / 统计分析 / 用户中心）
 - 网关端口 **8222**，MySQL 库名 `guli`，Redis 端口 **6379**
@@ -105,7 +105,7 @@
 3. 启动 Nacos，改各服务 `application.yml` 中的 Nacos 与数据库连接地址。
 4. 根目录执行 `mvn clean install` 构建全部后端模块。
 5. 依次启动 `guli-common` 及各 `guli-service-*`，最后启动网关 `guli-api-gateway`（8222）。
-6. 前端：`guli-admin` 目录下 `npm install && npm run dev` 启动管理端；Nuxt 前台按需另行启动。
+6. 前端：`itxinfei-edu-course-admin` 目录下 `npm install && npm run dev` 启动管理端；Nuxt 前台按需另行启动。
 
 > 说明：这是多服务工程，没有一键启动脚本，需按依赖顺序逐个启动服务与前端。
 

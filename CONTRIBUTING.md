@@ -14,7 +14,7 @@ itxinfei-edu-course 是心飞（itxinfei）系列开源项目之一，主分支�
 | 构建 | Maven 多模块，根 `pom.xml` 统一管理依赖 |
 | 框架 | Spring Boot、Spring Cloud Alibaba、Nacos |
 | 存储 | MySQL（`guli` 库）、Redis、阿里云 OSS/VOD、Canal |
-| 前端 | `guli-admin`（Vue + Element UI） |
+| 前端 | `itxinfei-edu-course-admin`（Vue 3 + Element Plus + Vite） |
 
 > 具体版本、端口与中间件清单以仓库内 `pom.xml`、README 与配置文件为唯一真源。
 

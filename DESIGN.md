@@ -1,6 +1,6 @@
 # 心飞教育（课程）设计规范
 
-适用范围：`itxinfei-edu-course/guli-admin`（Vue 2.5 + Element UI 2.4.6 + webpack）。
+适用范围：`itxinfei-edu-course/itxinfei-edu-course-admin`（Vue 2.5 + Element UI 2.4.6 + webpack，历史设计栈记录）。
 本仓前端栈为老版本，仍未做 Vue 3 / Element Plus 升级，本规范按现状约束，不按新栈口径要求。
 
 ## 1. 定位
