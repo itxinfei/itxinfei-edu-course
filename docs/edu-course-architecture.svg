@@ -13,7 +13,7 @@
   <g>
     <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#F9A8D4" letter-spacing="2">网关层</text>
-    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">guli-api-gateway　8222</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-edu-api-gateway　8222</text>
   </g>
   <g>
     <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
@@ -23,7 +23,7 @@
   <g>
     <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#F9A8D4" letter-spacing="2">支撑层</text>
-    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">guli-canal-client（binlog 同步）· guli-common</text>
+    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-edu-canal-client（binlog 同步）· itxinfei-edu-common</text>
   </g>
   <g>
     <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>

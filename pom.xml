@@ -9,24 +9,24 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.pangzhao</groupId>
+    <groupId>com.itxinfei</groupId>
     <artifactId>itxinfei-edu-course</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <modules>
-        <module>guli-api-gateway</module>
-        <module>guli-canal-client</module>
-        <module>guli-common</module>
-        <module>guli-service-acl</module>
-        <module>guli-service-cms</module>
-        <module>guli-service-edu</module>
-        <module>guli-service-msm</module>
-        <module>guli-service-order</module>
-        <module>guli-service-oss</module>
-        <module>guli-service-statistics</module>
-        <module>guli-service-ucenter</module>
-        <module>guli-service-vod</module>
+        <module>itxinfei-edu-api-gateway</module>
+        <module>itxinfei-edu-canal-client</module>
+        <module>itxinfei-edu-common</module>
+        <module>itxinfei-edu-service-acl</module>
+        <module>itxinfei-edu-service-cms</module>
+        <module>itxinfei-edu-service-edu</module>
+        <module>itxinfei-edu-service-msm</module>
+        <module>itxinfei-edu-service-order</module>
+        <module>itxinfei-edu-service-oss</module>
+        <module>itxinfei-edu-service-statistics</module>
+        <module>itxinfei-edu-service-ucenter</module>
+        <module>itxinfei-edu-service-vod</module>
     </modules>
 
     <properties>
@@ -36,7 +36,7 @@
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <skipTests>true</skipTests>
-        <guli.version>0.0.1-SNAPSHOT</guli.version>
+        <itxinfei-edu.version>0.0.1-SNAPSHOT</itxinfei-edu.version>
         <cloud.version>2025.1.5</cloud.version>
         <alibaba.version>2025.1.0.0</alibaba.version>
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
@@ -229,12 +229,12 @@
                 <version>${canal.client.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.liuscoding</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>service_base</artifactId>
                 <version>${project-version}</version>
             </dependency>
             <dependency>
-                <groupId>com.liuscoding</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>common_utils</artifactId>
                 <version>${project-version}</version>
             </dependency>

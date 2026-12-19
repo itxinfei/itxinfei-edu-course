@@ -72,9 +72,9 @@
 | 分层 | 技术选型 |
 | --- | --- |
 | 服务框架 | Spring Boot、Spring Cloud Alibaba、Nacos（注册/配置） |
-| 网关 | `guli-api-gateway`，端口 8222 |
-| 数据存储 | MySQL（`guli` 库）、Redis（6379） |
-| 数据同步 | Canal 订阅 binlog（`guli-canal-client`） |
+| 网关 | `itxinfei-edu-api-gateway`，端口 8222 |
+| 数据存储 | MySQL（`guli` 库，沿用历史库名）、Redis（6379） |
+| 数据同步 | Canal 订阅 binlog（`itxinfei-edu-canal-client`） |
 | 对象存储 / 视频 | 阿里云 OSS、阿里云视频点播 VOD |
 | 前端 | Vue 3.5 + Element Plus 2.14（管理端 `itxinfei-edu-course-admin`，已由 Vue2 迁移至 Vite）、Nuxt（前台，课件规划） |
 | 工具 | ECharts 图表、POI 批量导入、Easy Mock、Postman |
@@ -83,7 +83,7 @@
 
 ## 模块清单
 
-**微服务（12 个）**：`guli-api-gateway`（网关）、`guli-service-acl`（权限）、`guli-service-cms`（内容管理）、`guli-service-edu`（课程）、`guli-service-msm`（短信）、`guli-service-order`（订单）、`guli-service-oss`（对象存储）、`guli-service-statistics`（统计）、`guli-service-ucenter`（用户中心）、`guli-service-vod`（视频点播）、`guli-canal-client`（数据同步）、`guli-common`（公共模块）。
+**微服务（12 个）**：`itxinfei-edu-api-gateway`（网关）、`itxinfei-edu-service-acl`（权限）、`itxinfei-edu-service-cms`（内容管理）、`itxinfei-edu-service-edu`（课程）、`itxinfei-edu-service-msm`（短信）、`itxinfei-edu-service-order`（订单）、`itxinfei-edu-service-oss`（对象存储）、`itxinfei-edu-service-statistics`（统计）、`itxinfei-edu-service-ucenter`（用户中心）、`itxinfei-edu-service-vod`（视频点播）、`itxinfei-edu-canal-client`（数据同步）、`itxinfei-edu-common`（公共模块）。
 
 **前端**：`itxinfei-edu-course-admin`（Vue 管理端）。
 
@@ -95,7 +95,7 @@
 - 管理端 `itxinfei-edu-course-admin` 含 **24 个 Vue 页面**（Vue 3.5 + Element Plus 2.14 + Vite）
 - **3** 个演示端：教务后台 / 学员端 / 讲师端（`admin / demo123456`）
 - **4** 大业务模块（课程中心 / 讲师中心 / 统计分析 / 用户中心）
-- 网关端口 **8222**，MySQL 库名 `guli`，Redis 端口 **6379**
+- 网关端口 **8222**，MySQL 库名 `guli`（沿用历史库名，非第三方品牌残留），Redis 端口 **6379**
 - 注：当前仓库未随附 `.sql` 建库脚本，建表以各模块实体与课件 `Doc/` 设计图为准，部署时需自行初始化 `guli` 库
 
 ## 本地启动
@@ -104,7 +104,7 @@
 2. 建库 `guli`（仓库当前未随附 `.sql` 脚本，需按实体与 `Doc/` 设计图自行建表初始化）。
 3. 启动 Nacos，改各服务 `application.yml` 中的 Nacos 与数据库连接地址。
 4. 根目录执行 `mvn clean install` 构建全部后端模块。
-5. 依次启动 `guli-common` 及各 `guli-service-*`，最后启动网关 `guli-api-gateway`（8222）。
+5. 依次启动 `itxinfei-edu-common` 及各 `itxinfei-edu-service-*`，最后启动网关 `itxinfei-edu-api-gateway`（8222）。
 6. 前端：`itxinfei-edu-course-admin` 目录下 `npm install && npm run dev` 启动管理端；Nuxt 前台按需另行启动。
 
 > 说明：这是多服务工程，没有一键启动脚本，需按依赖顺序逐个启动服务与前端。

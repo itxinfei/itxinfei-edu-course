@@ -1,0 +1,16 @@
+package com.itxinfei.edu.mapper;
+
+import com.itxinfei.edu.entity.Video;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+
+/**
+ * <p>
+ * 课程视频 Mapper 接口
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2020-05-10
+ */
+public interface VideoMapper extends BaseMapper<Video> {
+
+}

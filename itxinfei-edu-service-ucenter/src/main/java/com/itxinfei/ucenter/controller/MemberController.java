@@ -1,0 +1,90 @@
+package com.itxinfei.ucenter.controller;
+
+import com.itxinfei.commonutils.JwtUtils;
+import com.itxinfei.commonutils.model.vo.MemberOrderVo;
+import com.itxinfei.commonutils.vo.ResultVo;
+import com.itxinfei.ucenter.entity.Member;
+import com.itxinfei.ucenter.model.form.MemberForm;
+import com.itxinfei.ucenter.service.MemberService;
+import org.springframework.beans.BeanUtils;
+import org.springframework.web.bind.annotation.*;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+/**
+ * <p>
+ * 会员表 前端控制器
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2020-05-16
+ */
+
+@RestController
+@RequestMapping("/ucenter/member")
+@CrossOrigin
+public class MemberController {
+
+    private final MemberService memberService;
+
+    public MemberController(MemberService memberService) {
+        this.memberService = memberService;
+    }
+
+    /**
+     * 用户登录
+     */
+
+    @PostMapping("/login")
+
+    public ResultVo login(@RequestBody MemberForm memberForm){
+        //memberForm 对象封装手机号和密码
+
+        //返回token 值,使用jwt生成
+        String token = memberService.login(memberForm);
+
+        return ResultVo.ok().data("token",token);
+    }
+
+    /**
+     * 用户注册
+     *
+     */
+
+    @PostMapping("/register")
+
+    public ResultVo register(@RequestBody MemberForm memberForm){
+        memberService.register(memberForm);
+        return ResultVo.ok();
+    }
+
+    /**
+     * 获取会员信息
+     *
+     */
+
+    @GetMapping("/getMemberInfo")
+    public ResultVo getMemberInfo(HttpServletRequest request){
+        //调用jwt工具类的方法，根据Request对象获取头信息，返回用户id
+        String memberId = JwtUtils.getMemberIdByJwtToken(request);
+
+        //根据数据库根据用户id获取用户信息
+        Member member = memberService.getById(memberId);
+        return ResultVo.ok().data("member",member);
+    }
+
+    @GetMapping("/getMemberInfoOrder/{id}")
+    public MemberOrderVo getMemberInfoOrderById(@PathVariable String id){
+        Member member = memberService.getById(id);
+        MemberOrderVo memberOrderVo = new MemberOrderVo();
+        BeanUtils.copyProperties(member,memberOrderVo);
+        return memberOrderVo;
+    }
+
+    @GetMapping("/countRegister/{day}")
+    public Integer countRegister(@PathVariable String day){
+        Integer count =  memberService.countRegisterDay(day);
+        return count;
+    }
+}
+

@@ -13,7 +13,7 @@ itxinfei-edu-course 是心飞（itxinfei）系列开源项目之一，主分支�
 | JDK | 以根 `pom.xml` 的 `java.version` 为准 |
 | 构建 | Maven 多模块，根 `pom.xml` 统一管理依赖 |
 | 框架 | Spring Boot、Spring Cloud Alibaba、Nacos |
-| 存储 | MySQL（`guli` 库）、Redis、阿里云 OSS/VOD、Canal |
+| 存储 | MySQL（`guli` 库，沿用历史库名）、Redis、阿里云 OSS/VOD、Canal |
 | 前端 | `itxinfei-edu-course-admin`（Vue 3 + Element Plus + Vite） |
 
 > 具体版本、端口与中间件清单以仓库内 `pom.xml`、README 与配置文件为唯一真源。
@@ -34,7 +34,7 @@ mvn -q -DskipTests clean package
 ## 代码约束要点
 
 - 版本以根 `pom.xml` 为准，不在单模块自行升降依赖。
-- 包根与命名以仓库现有 `guli-*` 模块结构为准，不恢复旧代号。
+- 包根与命名以仓库现有 `itxinfei-edu-*` 模块结构为准，不恢复旧代号。
 - Controller 不写业务逻辑，Service 不拼 HTTP 响应；涉及订单、会员的改动需说明事务与幂等处理。
 - 阿里云 OSS/VOD、短信等凭据不入库；不提交 `.env`、密钥、`target/`、`node_modules/`、日志与本地缓存。
 

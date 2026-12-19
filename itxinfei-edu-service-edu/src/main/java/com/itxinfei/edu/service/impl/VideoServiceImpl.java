@@ -1,0 +1,62 @@
+package com.itxinfei.edu.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.itxinfei.commonutils.result.ResultCode;
+import com.itxinfei.edu.client.VodClient;
+import com.itxinfei.edu.entity.Video;
+import com.itxinfei.edu.enums.EduResultCode;
+import com.itxinfei.edu.mapper.VideoMapper;
+import com.itxinfei.edu.service.VideoService;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.itxinfei.servicebase.exceptionhandler.exception.BusinessException;
+import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+
+import java.util.List;
+
+import static java.util.stream.Collectors.toList;
+
+/**
+ * <p>
+ * 课程视频 服务实现类
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2020-05-10
+ */
+@Service
+public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements VideoService {
+
+    private final VodClient vodClient;
+
+    public VideoServiceImpl(VodClient vodClient) {
+        this.vodClient = vodClient;
+    }
+
+    /**
+     * 根据课程id删除视频
+     *
+     * @param courseId
+     */
+    @Override
+    public void deleteVideoByCourseId(String courseId) {
+        LambdaQueryWrapper<Video> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(Video::getCourseId,courseId);
+        queryWrapper.select(Video::getVideoSourceId);
+        List<Video> videoList = this.list(queryWrapper);
+
+        List<String> videoSourceIdList = videoList.stream()
+                .map(Video::getVideoSourceId)
+                .collect(toList());
+
+        //删除阿里云多个视频
+        if(!CollectionUtils.isEmpty(videoSourceIdList)){
+            vodClient.deleteBatch(videoSourceIdList);
+        }
+
+        boolean removeResult = this.remove(queryWrapper);
+        if(!removeResult){
+            throw BusinessException.from(ResultCode.DELETE_ERROR);
+        }
+    }
+}

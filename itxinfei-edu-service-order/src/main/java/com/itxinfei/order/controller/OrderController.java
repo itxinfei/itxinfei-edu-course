@@ -1,0 +1,63 @@
+package com.itxinfei.order.controller;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.itxinfei.commonutils.JwtUtils;
+import com.itxinfei.commonutils.vo.ResultVo;
+import com.itxinfei.order.entity.Order;
+import com.itxinfei.order.service.OrderService;
+import org.springframework.web.bind.annotation.*;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+/**
+ * <p>
+ * 订单 前端控制器
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2020-05-18
+ */
+@RestController
+@RequestMapping("/order")
+@CrossOrigin
+public class OrderController {
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    @PostMapping("/createOrder/{courseId}")
+    public ResultVo createOrder(@PathVariable String courseId, HttpServletRequest request){
+
+        //创建订单，返回订单号
+        String orderNo = orderService.createOrder(courseId, JwtUtils.getMemberIdByJwtToken(request));
+
+        return ResultVo.ok().data("orderNo",orderNo);
+    }
+
+    @GetMapping("/getOrderInfo/{orderNo}")
+    public ResultVo getOrderInfo(@PathVariable String orderNo){
+        LambdaQueryWrapper<Order> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(Order::getOrderNo,orderNo);
+
+        Order order = orderService.getOne(queryWrapper);
+        return ResultVo.ok().data("order",order);
+    }
+
+    @GetMapping("/isBuyCourse/{courseId}/{memberId}")
+    public Boolean isBuyCourse(@PathVariable String courseId,@PathVariable String memberId){
+
+        LambdaQueryWrapper<Order> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(Order::getCourseId,courseId);
+        queryWrapper.eq(Order::getMemberId,memberId);
+        queryWrapper.eq(Order::getStatus,1);
+
+        long count = orderService.count(queryWrapper);
+        if(count > 0){
+            return true;
+        }
+        return false;
+    }
+}
+

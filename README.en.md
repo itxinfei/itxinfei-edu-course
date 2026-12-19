@@ -72,9 +72,9 @@ ITXINFEI Edu Course is a B2C online-education full-stack practice project, split
 | Layer | Technology |
 | --- | --- |
 | Service framework | Spring Boot, Spring Cloud Alibaba, Nacos (registry/config) |
-| Gateway | `guli-api-gateway`, port 8222 |
-| Data storage | MySQL (`guli` schema), Redis (6379) |
-| Data sync | Canal binlog subscription (`guli-canal-client`) |
+| Gateway | `itxinfei-edu-api-gateway`, port 8222 |
+| Data storage | MySQL (`guli` schema, legacy name), Redis (6379) |
+| Data sync | Canal binlog subscription (`itxinfei-edu-canal-client`) |
 | Object storage / video | Aliyun OSS, Aliyun VOD |
 | Frontend | Vue 3.5 + Element Plus 2.14 (`itxinfei-edu-course-admin`, migrated from Vue 2 to Vite), Nuxt learner site (course plan) |
 | Tools | ECharts, POI, Easy Mock, Postman |
@@ -83,7 +83,7 @@ Business and technical architecture diagrams are under `Doc/` (`心飞课堂业�
 
 ## Module list
 
-**12 Maven modules**: `guli-api-gateway` (gateway), `guli-service-acl` (auth), `guli-service-cms` (content), `guli-service-edu` (courses), `guli-service-msm` (SMS), `guli-service-order` (orders), `guli-service-oss` (object storage), `guli-service-statistics` (statistics), `guli-service-ucenter` (user center), `guli-service-vod` (VOD), `guli-canal-client` (data sync), `guli-common` (shared module).
+**12 Maven modules**: `itxinfei-edu-api-gateway` (gateway), `itxinfei-edu-service-acl` (auth), `itxinfei-edu-service-cms` (content), `itxinfei-edu-service-edu` (courses), `itxinfei-edu-service-msm` (SMS), `itxinfei-edu-service-order` (orders), `itxinfei-edu-service-oss` (object storage), `itxinfei-edu-service-statistics` (statistics), `itxinfei-edu-service-ucenter` (user center), `itxinfei-edu-service-vod` (VOD), `itxinfei-edu-canal-client` (data sync), `itxinfei-edu-common` (shared module).
 
 **Frontend**: `itxinfei-edu-course-admin` (Vue 3 admin console).
 
@@ -95,7 +95,7 @@ The figures come from the repository source structure and service configuration;
 - `itxinfei-edu-course-admin` contains **24 Vue pages** (Vue 3.5 + Element Plus 2.14 + Vite)
 - **3 demo portals**: admin / student / teacher (`admin / demo123456`)
 - **4 core business domains**: course center / lecturer center / statistics / user center
-- Gateway port **8222**, MySQL schema `guli`, Redis port **6379**
+- Gateway port **8222**, MySQL schema `guli` (legacy schema name, not a brand reference), Redis port **6379**
 - Note: the repository does not ship `.sql` init scripts; create the `guli` schema from entities and the `Doc/` design diagrams before deployment.
 
 ## Local startup
@@ -104,7 +104,7 @@ The figures come from the repository source structure and service configuration;
 2. Create the `guli` schema and initialise tables (no `.sql` is shipped; derive DDL from entities and `Doc/`).
 3. Start Nacos and update Nacos/database addresses in each service's `application.yml`.
 4. Run `mvn clean install` at the root to build all modules.
-5. Start `guli-common` and the `guli-service-*` modules in dependency order, then the gateway `guli-api-gateway` (8222).
+5. Start `itxinfei-edu-common` and the `itxinfei-edu-service-*` modules in dependency order, then the gateway `itxinfei-edu-api-gateway` (8222).
 6. Frontend: `cd itxinfei-edu-course-admin && npm install && npm run dev`; the Nuxt learner site is started separately if available.
 
 > This is a multi-service project with no one-click startup script; start services and frontends in dependency order.
