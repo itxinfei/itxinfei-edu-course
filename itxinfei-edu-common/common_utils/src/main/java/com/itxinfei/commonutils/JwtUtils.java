@@ -20,10 +20,29 @@ public class JwtUtils {
 
     //常量
     public static final long EXPIRE = 1000 * 60 * 60 * 24; //token过期时间
-    public static final String APP_SECRET = "ukc8BDbRigUDaY6pZFfWus2jZWLPHO"; //秘钥
 
     /**
-     * 原密钥 31 字节，HS256 要求 >= 32 字节，统一用 SHA-256 派生，保持配置口令不变。
+     * JWT 签名密钥，只从运行环境读取，仓库内不保存任何默认值。
+     * 取值顺序：JVM 参数 -Ditxinfei.jwt.app-secret → 环境变量 ITXINFEI_JWT_APP_SECRET。
+     * 两者都没有时直接失败，不静默降级（否则多实例各生成各的密钥，互相不认 token）。
+     */
+    public static final String APP_SECRET = resolveAppSecret();
+
+    private static String resolveAppSecret() {
+        String v = System.getProperty("itxinfei.jwt.app-secret");
+        if (!StringUtils.hasLength(v)) {
+            v = System.getenv("ITXINFEI_JWT_APP_SECRET");
+        }
+        if (!StringUtils.hasLength(v)) {
+            throw new IllegalStateException(
+                    "缺少 JWT 签名密钥：请设置环境变量 ITXINFEI_JWT_APP_SECRET，"
+                            + "或 JVM 参数 -Ditxinfei.jwt.app-secret");
+        }
+        return v;
+    }
+
+    /**
+     * 原始密钥按 SHA-256 派生，HS256 只要 >= 32 字节即可，派生后长度与口令无关。
      */
     private static SecretKey key() {
         try {
