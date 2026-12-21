@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.itxinfei</groupId>
         <artifactId>itxinfei-edu-course</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.1</version>
     </parent>
 
     <artifactId>itxinfei-edu-service-cms</artifactId>
@@ -16,7 +16,7 @@
         <dependency>
             <groupId>com.itxinfei</groupId>
             <artifactId>common_utils</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.1</version>
         </dependency>
 <!-- 以下为基础依赖补全（原仓靠 provided 传递，Boot 4 下不成立） -->
         <dependency>
