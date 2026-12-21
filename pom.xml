@@ -47,7 +47,7 @@
         <commons-fileupload.version>1.5</commons-fileupload.version>
         <commons-io.version>2.22.0</commons-io.version>
         <commons-lang3.version>3.19.0</commons-lang3.version>
-        <httpclient.version>4.5.1</httpclient.version>
+        <httpclient.version>4.5.14</httpclient.version>
         <jwt.version>0.12.6</jwt.version>
         <aliyun-java-sdk-core.version>4.3.3</aliyun-java-sdk-core.version>
         <aliyun-sdk-oss.version>3.1.0</aliyun-sdk-oss.version>
@@ -62,6 +62,14 @@
         <canal.client.version>1.1.6</canal.client.version>
         <docker.image.prefix>zx</docker.image.prefix>
         <project-version>0.0.1-SNAPSHOT</project-version>
+            <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
+            <httpcore5.version>5.4.3</httpcore5.version>
+            <httpclient5.version>5.6.3</httpclient5.version>
+            <snappy-java.version>1.1.10.9</snappy-java.version>
+            <commons-compress.version>1.28.0</commons-compress.version>
+            <minio.version>8.6.0</minio.version>
+            <commons-beanutils.version>1.11.0</commons-beanutils.version>
+            <commons-collections.version>3.2.2</commons-collections.version>
     </properties>
 
     <dependencyManagement>
@@ -238,7 +246,32 @@
                 <artifactId>common_utils</artifactId>
                 <version>${project-version}</version>
             </dependency>
-        </dependencies>
+                    <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>${snappy-java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>${commons-compress.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio</artifactId>
+                <version>${minio.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>${commons-beanutils.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-collections</groupId>
+                <artifactId>commons-collections</artifactId>
+                <version>${commons-collections.version}</version>
+            </dependency>
+</dependencies>
     </dependencyManagement>
 
     <!-- 全 reactor 公共依赖：所有业务模块都用 lombok -->
