@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.1",
-    "axios": "0.18.0",
+    "axios": "1.22.0",
     "element-plus": "^2.14.9",
     "js-cookie": "2.2.0",
     "normalize.css": "7.0.0",
@@ -30,6 +30,7 @@
     "@eslint/js": "^10.0.0",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^22.20.8",
+    "@types/nprogress": "0.2.3",
     "@vitejs/plugin-vue": "^6.0.0",
     "eslint": "^10.0.0",
     "eslint-plugin-vue": "^10.0.0",

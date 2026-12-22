@@ -28,7 +28,13 @@ import Layout from '../views/layout/Layout.vue'
    }
  **/
 
-export const constantRouterMap: RouteRecordRaw[] = [
+/** 若依模板约定：hidden/alwaysShow 写在路由记录顶层，vue-router 5 类型未包含，此处本地扩展 */
+type AppRouteRecord = RouteRecordRaw & {
+  hidden?: boolean
+  alwaysShow?: boolean
+}
+
+export const constantRouterMap: AppRouteRecord[] = [
   { path: '/login', component: () => import('@/views/login/index.vue'), hidden: true },
   { path: '/404', component: () => import('@/views/404.vue'), hidden: true },
 

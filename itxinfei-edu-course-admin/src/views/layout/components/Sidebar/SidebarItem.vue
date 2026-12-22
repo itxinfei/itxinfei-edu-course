@@ -43,6 +43,8 @@ import AppLink from './Link.vue'
 type RouteLike = RouteRecordRaw & {
   alwaysShow?: boolean
   noShowingChildren?: boolean
+  /** 侧边栏隐藏该路由（若依模板约定写在记录顶层） */
+  hidden?: boolean
 }
 
 const props = withDefaults(defineProps<{
