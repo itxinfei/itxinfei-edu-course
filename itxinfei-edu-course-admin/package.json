@@ -3,7 +3,7 @@
   "version": "3.8.0",
   "license": "MIT",
   "description": "A vue admin template with Element Plus & axios & iconfont & permission control & lint",
-  "author": "Pan <panfree23@gmail.com>",
+  "author": "itxinfei",
   "scripts": {
     "ui:check": "node scripts/ui-style.mjs",
     "ui:baseline": "node scripts/ui-style.mjs --update-baseline",
