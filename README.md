@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-edu-course/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-edu-course/demo/admin/"><b>🖥 教务后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-edu-course/demo/app/"><b>📱 学员端演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-edu-course/demo/teacher/"><b>🧑‍🏫 讲师端演示</b></a>
+  <a href="https://itxinfei-edu-course.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-edu-course.pages.dev/demo/admin/"><b>🖥 教务后台演示</b></a> ·
+  <a href="https://itxinfei-edu-course.pages.dev/demo/app/"><b>📱 学员端演示</b></a> ·
+  <a href="https://itxinfei-edu-course.pages.dev/demo/teacher/"><b>🧑‍🏫 讲师端演示</b></a>
 </p>
 
 <p align="center">
