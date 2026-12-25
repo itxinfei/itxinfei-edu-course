@@ -13,7 +13,7 @@ jobs:
     # 后端技术栈锁定 Spring Boot 4.0.10 / JDK 25（Cloud 2025.1.5 / SCA 2025.1.0.0）。前端 itxinfei-edu-course-admin 暂不纳入本 CI，前端构建在本地/部署窗口验证。
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
