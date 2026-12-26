@@ -50,7 +50,8 @@
         <httpclient.version>4.5.14</httpclient.version>
         <jwt.version>0.13.0</jwt.version>
         <aliyun-java-sdk-core.version>4.3.3</aliyun-java-sdk-core.version>
-        <aliyun-sdk-oss.version>3.1.0</aliyun-sdk-oss.version>
+        <!-- 拉齐 mall-pro 的 3.18.5；上面 DM 已改为引用本属性，原硬编码 3.1.0 已移除 -->
+        <aliyun-sdk-oss.version>3.18.5</aliyun-sdk-oss.version>
         <aliyun-java-sdk-vod.version>2.15.2</aliyun-java-sdk-vod.version>
         <aliyun-java-vod-upload.version>1.4.11</aliyun-java-vod-upload.version>
         <aliyun-sdk-vod-upload.version>1.4.11</aliyun-sdk-vod-upload.version>
@@ -188,7 +189,7 @@
             <dependency>
                 <groupId>com.aliyun.oss</groupId>
                 <artifactId>aliyun-sdk-oss</artifactId>
-                <version>3.1.0</version>
+                <version>${aliyun-sdk-oss.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.aliyun</groupId>
