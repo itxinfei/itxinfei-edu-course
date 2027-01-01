@@ -7,7 +7,7 @@ import java.util.Random;
 /**
  * 订单号工具类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 1.0
  */
 public class OrderNoUtil {

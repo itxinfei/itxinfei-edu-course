@@ -10,7 +10,7 @@ import java.util.List;
  * 首页banner表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-05-15
  */
 public interface CrmBannerService extends IService<CrmBanner> {

@@ -15,7 +15,7 @@ import java.util.UUID;
 /**
  * @className: OssServiceImpl
  * @description: 阿里云OSS服务实现
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-09 15:57
  */
 

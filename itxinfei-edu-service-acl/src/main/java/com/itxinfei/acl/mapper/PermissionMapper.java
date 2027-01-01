@@ -10,7 +10,7 @@ import java.util.List;
  * 权限 Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-01-12
  */
 public interface PermissionMapper extends BaseMapper<Permission> {

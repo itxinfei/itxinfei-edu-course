@@ -11,7 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 /**
  * @className: OssController
  * @description:
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-09 16:16
  */
 

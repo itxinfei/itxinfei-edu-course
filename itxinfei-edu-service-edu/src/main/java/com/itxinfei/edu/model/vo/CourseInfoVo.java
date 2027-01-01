@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 /**
  * @className: CourseInfoVo
  * @description: 课程Vo
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-13 13:06
  */
 @Data

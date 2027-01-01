@@ -8,7 +8,7 @@ import com.itxinfei.acl.entity.RolePermission;
  * 角色权限 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-01-12
  */
 public interface RolePermissionService extends IService<RolePermission> {

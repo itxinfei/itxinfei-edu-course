@@ -9,7 +9,7 @@ import org.springframework.context.annotation.ComponentScan;
 /**
  * @className: VodApplication
  * @description:
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-14 08:16
  */
 @SpringBootApplication(exclude = DataSourceAutoConfiguration.class)

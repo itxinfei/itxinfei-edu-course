@@ -9,7 +9,7 @@ import java.util.Random;
 /**
  * 获取随机数
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 public class RandomUtil {

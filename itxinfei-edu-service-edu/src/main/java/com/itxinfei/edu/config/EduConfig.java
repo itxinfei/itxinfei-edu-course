@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * @className: EduConfig
  * @description: 配置类（mybatis-plus 3.5：逻辑删除已内置，分页改用 MybatisPlusInterceptor）
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Configuration
 @MapperScan("com.itxinfei.edu.mapper")

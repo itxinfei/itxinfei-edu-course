@@ -35,7 +35,6 @@
         <java.version>25</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
-        <skipTests>true</skipTests>
         <itxinfei-edu.version>0.0.1</itxinfei-edu.version>
         <cloud.version>2025.1.5</cloud.version>
         <alibaba.version>2025.1.0.0</alibaba.version>

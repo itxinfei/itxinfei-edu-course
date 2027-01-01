@@ -8,7 +8,7 @@ import com.itxinfei.acl.entity.User;
  * 用户表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-01-12
  */
 public interface UserService extends IService<User> {

@@ -15,7 +15,7 @@ import java.util.Date;
  * 用户表
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-01-12
  */
 @Data

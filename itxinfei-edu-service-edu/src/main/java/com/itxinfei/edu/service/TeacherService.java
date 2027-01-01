@@ -9,7 +9,7 @@ import com.itxinfei.edu.entity.Teacher;
  * 讲师 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-05-02
  */
 public interface TeacherService extends IService<Teacher> {

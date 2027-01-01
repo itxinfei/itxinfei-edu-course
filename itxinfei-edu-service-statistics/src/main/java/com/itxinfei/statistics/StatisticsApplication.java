@@ -11,7 +11,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 /**
  * @className: StatisticsApplication
  * @description:
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-19 06:09
  */
 

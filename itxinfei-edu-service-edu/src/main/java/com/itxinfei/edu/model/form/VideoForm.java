@@ -7,7 +7,7 @@ import java.io.Serializable;
 /**
  * @className: VideoForm
  * @description: 小节视频
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-13 17:35
  */
 

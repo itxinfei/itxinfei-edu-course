@@ -9,7 +9,7 @@ import org.springframework.context.annotation.ComponentScan;
 /**
  * @className: EduApplication
  * @description: edu启动类
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-02 00:45
  */
 

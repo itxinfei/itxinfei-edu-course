@@ -22,7 +22,7 @@ import java.util.Map;
 /**
  * @className: CourseFrontController
  * @description: 课程C端Controller
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-17 11:20
  */
 

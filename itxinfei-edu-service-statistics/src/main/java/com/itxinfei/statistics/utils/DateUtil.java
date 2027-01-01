@@ -7,7 +7,7 @@ import java.util.Date;
 /**
  * 日期操作工具类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 1.0
  */
 public class DateUtil {

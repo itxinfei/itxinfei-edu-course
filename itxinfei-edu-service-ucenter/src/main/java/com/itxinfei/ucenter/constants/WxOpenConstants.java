@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 /**
  * @className: WxOpenConstatns
  * @description: 微信开发平台配置
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-17 02:49
  */
 @Component

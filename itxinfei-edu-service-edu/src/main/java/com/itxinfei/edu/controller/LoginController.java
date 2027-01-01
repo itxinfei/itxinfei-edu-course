@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 /**
  * @className: LoginController
  * @description: 登录处理
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-08 14:03
  */
 

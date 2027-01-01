@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * @className: CourseQuery
  * @description: 课程查询对象
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-17 11:25
  */
 

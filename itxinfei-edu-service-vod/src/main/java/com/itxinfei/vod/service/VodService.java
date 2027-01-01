@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 阿里云视频上传服务
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface VodService {
 

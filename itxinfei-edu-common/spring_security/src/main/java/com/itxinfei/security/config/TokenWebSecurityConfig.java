@@ -73,12 +73,17 @@ public class TokenWebSecurityConfig {
     }
 
     /**
-     * 配置哪些请求不拦截
+     * 配置哪些请求不拦截（匿名访问）。
+     *
+     * <p>仅放行确实需要匿名的端点：微信扫码登录及其回调（WxApiController，
+     * 微信服务器与浏览器不带本站 token），以及 Swagger 文档静态资源。
+     * 原 {@code /api/**} 会把该前缀下所有接口整体移出过滤器链（比 permitAll 更彻底），
+     * 一旦后续新增 {@code /api/xxx} 接口即默认裸奔，故收窄为具体路径。</p>
      */
     @Bean
     public WebSecurityCustomizer webSecurityCustomizer() {
         return web -> web.ignoring().requestMatchers(
-                "/api/**", "/swagger-resources/**", "/webjars/**", "/v2/**",
+                "/api/ucenter/wx/**", "/swagger-resources/**", "/webjars/**", "/v2/**",
                 "/swagger-ui.html/**", "/doc.html/**"
         );
     }

@@ -11,7 +11,7 @@ import java.util.List;
  * 权限 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-01-12
  */
 public interface PermissionService extends IService<Permission> {

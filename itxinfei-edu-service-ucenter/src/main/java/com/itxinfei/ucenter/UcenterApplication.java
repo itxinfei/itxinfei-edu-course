@@ -9,7 +9,7 @@ import org.springframework.context.annotation.ComponentScan;
 /**
  * @className: UcenterApplication
  * @description:
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-16 13:44
  */
 @SpringBootApplication

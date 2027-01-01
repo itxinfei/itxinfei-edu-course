@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * @className: ChapterVo
  * @description: 章节Vo
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-13 10:41
  */
 

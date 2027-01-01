@@ -8,7 +8,7 @@ import org.springframework.context.annotation.ComponentScan;
 /**
  * @className: OssApplication
  * @description:
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-09 14:45
  */
 @SpringBootApplication(exclude = DataSourceAutoConfiguration.class)

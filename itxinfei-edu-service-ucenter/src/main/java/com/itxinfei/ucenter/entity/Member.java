@@ -13,7 +13,7 @@ import java.util.Date;
  * 会员表
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-05-16
  */
 @Data

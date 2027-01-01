@@ -12,7 +12,7 @@ import java.util.Date;
  * 课程科目
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-05-10
  */
 @Data

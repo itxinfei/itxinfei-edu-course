@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * @className: VideoVo
  * @description: 小节vo
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-13 10:42
  */
 

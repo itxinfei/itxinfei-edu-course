@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 /**
  * @className: CourseClientImpl
  * @description:
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @create: 2020-05-18 13:45
  */
 @Component

@@ -12,7 +12,7 @@ import java.util.List;
  * 课程科目 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-05-10
  */
 public interface SubjectService extends IService<Subject> {
