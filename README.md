@@ -309,7 +309,7 @@ npm run build           # 生产构建（vue-tsc --noEmit && vite build）
 ## FAQ
 
 **为什么仓库里没有 SQL 脚本？数据库名 `guli` 是什么？**
-本仓未随附 `.sql` 文件，`guli` 是沿用历史课程项目的数据库名；需按实体类与业务设计自行建表并准备基础数据（旧版提到的 `Doc/` 架构图目录当前未随仓提供）。不要在未建库时直接启动服务。
+本仓未随附 `.sql` 文件，需按实体类与业务设计自行建表并准备基础数据（架构图目录 `Doc/` 当前未随仓提供）。不要在未建库时直接启动服务。
 
 **12 个模块为什么只有 11 个启动类？**
 `itxinfei-edu-common` 是公共依赖模块（工具、JWT、Redis、MyBatis-Plus 配置等），不独立启动；其余 11 个模块各有 `*Application`，其中 `api-gateway` 是网关，`canal-client` 是数据同步客户端。
